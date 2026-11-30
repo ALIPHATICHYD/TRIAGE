@@ -120,10 +120,8 @@ a{color:inherit}
 :root{--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 .eyebrow,.step .num,.pipe li::before,.stack span,.badge,nav.top a:not(.brand){font-family:var(--mono);letter-spacing:.04em}
 .eyebrow{font-size:12px}
-header.hero{position:relative;overflow:hidden;min-height:min(100svh,980px);display:flex;align-items:center}
+header.hero{position:relative;overflow:hidden;min-height:min(100vh,980px);min-height:min(100dvh,980px);display:flex;align-items:center}
 header.hero>.wrap{position:relative;z-index:2;width:100%}
-#ascii{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9}
-header.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--night) 0%,rgba(12,22,20,.85) 38%,rgba(12,22,20,.2) 75%,rgba(12,22,20,.55) 100%)}
 .grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:no-preference){.grain{animation:grain 1.2s steps(6) infinite}}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
@@ -141,6 +139,49 @@ header.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events
 .scrollcue{position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--nightmuted);letter-spacing:.1em}
 .btn.solid,.btn.ghost{min-height:48px;padding:0 20px;border-radius:999px;font-size:15px}
 .btn.solid span{transition:transform .2s;display:inline-block;margin-left:6px}.btn.solid:hover span{transform:translateX(4px)}
+
+/* checklist: OKLCH tokens (hex above stays as fallback) */
+@supports (color:oklch(50% 0 0)){:root{
+--bg:light-dark(oklch(97.2% .006 85),oklch(17% .008 250));--panel:light-dark(oklch(94.6% .01 85),oklch(21% .01 250));--card:light-dark(oklch(100% 0 0),oklch(23.5% .01 250));
+--ink:light-dark(oklch(20% .01 250),oklch(93.5% .005 250));--muted:light-dark(oklch(48% .02 250),oklch(72% .015 250));
+--red:light-dark(oklch(52% .19 27),oklch(66% .19 25));--amber:light-dark(oklch(74% .16 75),oklch(81% .15 80));--green:light-dark(oklch(52% .14 150),oklch(70% .16 150));
+--night:oklch(18.5% .015 170);--nightink:oklch(95% .008 90);--nightmuted:oklch(75% .02 160)}}
+/* checklist: alpha borders */
+:root{--line:light-dark(rgb(0 0 0 / .1),rgb(255 255 255 / .1))}
+/* checklist: oklch gradients */
+header.hero{background:radial-gradient(in oklch 900px 520px at 88% 0%,oklch(45% .17 25 / .35),transparent 65%),radial-gradient(in oklch 800px 500px at 0% 110%,oklch(45% .12 150 / .28),transparent 60%),var(--night)}
+.progress{background:linear-gradient(in oklch 90deg,var(--red),var(--amber),var(--green))}
+/* dither / halftone texture behind the header */
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgb(255 255 255 / .09) 1px,transparent 1.4px);background-size:7px 7px;-webkit-mask-image:radial-gradient(in oklch 70% 80% at 80% 40%,#000,transparent 70%);mask-image:radial-gradient(70% 80% at 80% 40%,#000,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
+/* monitor: nested radii (outer 18, padding 12, inner 6) */
+.monitor{margin:0;border-radius:18px;padding:12px;background:rgb(255 255 255 / .04);border:1px solid rgb(255 255 255 / .1);box-shadow:0 30px 80px -30px rgb(0 0 0 / .6)}
+.mhead{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--nightmuted);padding:2px 4px 10px}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:oklch(70% .18 150)}
+.mtag{color:oklch(72% .18 25);font-weight:600;letter-spacing:.08em}
+.screen{position:relative;height:clamp(200px,22vw,280px);border-radius:6px;overflow:hidden;background:oklch(14% .02 170);border:1px solid rgb(255 255 255 / .06);background-image:linear-gradient(rgb(255 255 255 / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255 / .035) 1px,transparent 1px);background-size:100% 20px,20px 100%}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.mstats div{border-radius:6px;background:rgb(255 255 255 / .04);padding:8px 10px}
+.mstats small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--nightmuted)}
+.mstats b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.mstats div:first-child b{color:oklch(72% .18 25)}
+.monitor figcaption{font-size:12.5px;color:var(--nightmuted);padding:10px 4px 2px}
+.navcta{margin-left:auto;color:var(--nightink)!important;border:1px solid rgb(255 255 255 / .16);border-radius:999px;min-height:34px!important;padding:0 14px!important}
+/* checklist: carousel edge masks */
+.ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* checklist: dark depth via lighter surfaces on hover */
+.step,.ucards>div,.tile{transition:background-color .2s,border-color .2s,transform .2s}
+@media(prefers-color-scheme:dark){.step:hover,.tile:hover{background:oklch(27% .01 250)}}
+/* headline stagger (interruptible transitions, not keyframes) */
+@media(prefers-reduced-motion:no-preference){
+ #h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1),filter .45s;transition-delay:calc(var(--i)*45ms)}
+ #h1.in .w{opacity:1;transform:none;filter:none}
+ .js .reveal{transition-duration:.4s}
+ .btn{transition:transform .15s,background-color .15s,border-color .15s}.btn:active{transform:scale(.97)}
+}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}.monitor{max-width:560px}}
 @media(max-width:860px){.chart,.calc{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.tile,.chip{transition:border-color .15s,opacity .15s}}
@@ -148,17 +189,30 @@ header.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<nav class="top" aria-label="Sections"><div class="progress" id="prog"></div><div class="wrap"><a class="brand" href="#top" aria-label="Triage, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></a><a href="#story">Story</a><a href="#board">Board</a><a href="#map">All regions</a><a href="#chart">Country</a><a href="#region">Region</a><a href="#findings">Findings</a><a href="#how">How it works</a><a href="#method">Method</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="progress" id="prog"></div><div class="wrap"><a class="brand" href="#top" aria-label="Triage, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></a><a href="#story">Story</a><a href="#board">Board</a><a href="#map">Regions</a><a href="#how">How it works</a><a href="#method">Method</a><a class="navcta" href="https://github.com/ALIPHATICHYD/TRIAGE">GitHub ↗</a></div></nav>
 
 <header class="hero band" id="top">
-  <canvas id="ascii" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow">Team Alpha · 10Alytics Global Hackathon 2026 · Health track</div>
-    <h1>Which health systems are still bleeding after the pandemic?</h1>
-    <p class="lede">Triage compares every region's 2024 condition with its own 2018–2019 baseline on four signs: elective backlog, emergency 4-hour performance, staff vacancies and burnout. Open a country, then a region, for its briefing and a length-of-stay calculator.</p>
+    <div class="hgrid">
+      <div>
+        <div class="eyebrow">Team Alpha · 10Alytics Global Hackathon 2026 · Health track</div>
+        <h1 id="h1">Which health systems are still bleeding after the pandemic?</h1>
+        <p class="lede">Triage compares every region's 2024 condition with its own 2018–2019 baseline on four signs: elective backlog, emergency 4-hour performance, staff vacancies and burnout. Open a country, then a region, for its briefing and a length-of-stay calculator.</p>
+        <div class="cta"><a class="btn solid" href="#board">Open the triage board<span aria-hidden="true">→</span></a><a class="btn ghost" href="#story">Read the story first</a></div>
+      </div>
+      <figure class="monitor" aria-label="Patient monitor showing the most strained region">
+        <div class="mhead"><span class="live"><i></i>LIVE · <span id="mName">GBR-R07</span></span><span class="mtag">CRITICAL</span></div>
+        <div class="screen"><canvas id="ascii" aria-hidden="true"></canvas></div>
+        <div class="mstats">
+          <div><small>WAIT vs 2018–19</small><b id="mWait">2.14×</b></div>
+          <div><small>VACANCY</small><b id="mVac">17.3%</b></div>
+          <div><small>BURNOUT</small><b id="mBurn">72.2</b></div>
+        </div>
+        <figcaption>Most strained region in the dataset. Move your cursor over the trace.</figcaption>
+      </figure>
+    </div>
     <div class="kpis" id="kpis"></div>
     <div class="verdict" id="verdict"></div>
-    <div class="cta"><a class="btn solid" href="#board">Open the triage board<span aria-hidden="true">→</span></a><a class="btn ghost" href="#story">Read the story first</a></div>
   </div>
   <div class="scrollcue" aria-hidden="true">SCROLL ↓</div>
 </header>
@@ -314,7 +368,7 @@ const ORDER=['Critical','Recovering','Resilient'];const COL={Critical:'var(--red
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let D,state={hover:null,drawn:null,iso:'GBR',sys:null,metric:'elective_wait_weeks',show:new Set(ORDER)};
 
-heartbeat();
+splitHead();heartbeat();
 fetch('data.json').then(r=>r.json()).then(data=>{D=data;init()}).catch(()=>{$('#tiles').innerHTML='<p class="empty">The data file did not load. Refresh the page to try again.</p>'});
 
 function init(){
@@ -347,19 +401,20 @@ function enhance(){
   $('#tiles').addEventListener('mouseleave',()=>{state.hover=null;drawMap()});
 }
 
+function splitHead(){const h=$('#h1');h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('in')))}
 function heartbeat(){
-  const cv=$('#ascii'),ctx=cv.getContext('2d'),hero=$('header.hero');let W,H,cols,rows,cw=11,ch=18,dpr=Math.min(2,devicePixelRatio||1),mx=-1e4,my=-1e4,run=true,t0=performance.now();
+  const cv=$('#ascii'),ctx=cv.getContext('2d'),hero=$('.screen');let W,H,cols,rows,cw=11,ch=18,dpr=Math.min(2,devicePixelRatio||1),mx=-1e4,my=-1e4,run=true,t0=performance.now();
   const RAMP=' .·:-=+*#%@';
   const g=(p,c,w)=>Math.exp(-((p-c)**2)/(2*w*w));
   const ecg=p=>0.12*g(p,.18,.03)-0.18*g(p,.36,.012)+1.0*g(p,.40,.011)-0.3*g(p,.44,.012)+0.28*g(p,.64,.045);
-  function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cw=W<600?9:11;ch=W<600?15:18;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`${ch*0.72}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';if(reduced&&typeof draw==='function')draw(2.4)}
+  function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cw=9;ch=14;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`${ch*0.72}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';if(reduced&&typeof draw==='function')draw(2.4)}
   size();new ResizeObserver(size).observe(hero);
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
   hero.addEventListener('pointerleave',()=>{mx=my=-1e4});
   new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduced)requestAnimationFrame(frame)}).observe(hero);
   function frame(now){draw((now-t0)/1000);if(run&&!reduced)requestAnimationFrame(frame)}
   function draw(t){
-    const base=H*(W<600?0.3:0.44),amp=H*(W<600?0.12:0.2),period=Math.max(380,W*0.42),speed=W<600?60:110;
+    const base=H*0.62,amp=H*0.42,period=Math.max(220,W*0.55),speed=W<600?70:90;
     ctx.clearRect(0,0,W,H);
     for(let i=0;i<cols;i++){
       const x=i*cw,ph=(((x+t*speed)/period)%1+1)%1,yl=base-amp*ecg(ph);
@@ -367,12 +422,12 @@ function heartbeat(){
       for(let j=0;j<rows;j++){
         const y=j*ch+ch/2,d=Math.abs(y-yl);
         let v=Math.exp(-(d*d)/(2*(ch*0.9)**2))+0.18*Math.exp(-(d*d)/(2*(ch*4)**2));
-        const md=Math.hypot(x-mx,y-my);v+=0.55*Math.exp(-(md*md)/(2*90*90));
+        const md=Math.hypot(x-mx,y-my);v+=0.7*Math.exp(-(md*md)/(2*60*60));
         v+=(Math.sin(i*12.9898+j*78.233+Math.floor(t*8))*43758.5453%1+1)%1*0.06;
         if(v<0.05)continue;
         const k=Math.min(RAMP.length-1,Math.floor(v*(RAMP.length-1)));
         const hot=d<ch*1.4&&ecg(ph)>0.2;
-        ctx.fillStyle=hot?`rgba(229,72,77,${Math.min(1,.45+v)})`:`rgba(169,181,174,${Math.min(.85,.18+v*.7)})`;
+        ctx.fillStyle=hot?`rgba(255,99,99,${Math.min(1,.55+v)})`:`rgba(120,230,170,${Math.min(.95,.16+v*.8)})`;
         ctx.fillText(RAMP[k],x,j*ch);
       }
     }
@@ -380,6 +435,7 @@ function heartbeat(){
   if(reduced)draw(2.4);else requestAnimationFrame(frame);
 }
 function extras(){
+  const top=D.regions.slice().sort((a,b)=>b.strain_pct-a.strain_pct||b.wait_ratio-a.wait_ratio)[0];$('#mName').textContent=top.system_code;$('#mWait').textContent=fmt(top.wait_ratio,2)+'×';$('#mVac').textContent=fmt(top.vac_2024,1)+'%';$('#mBurn').textContent=fmt(top.burn_2024,1);
   const crit=D.regions.filter(r=>r.triage==='Critical').sort((a,b)=>b.wait_ratio-a.wait_ratio);
   const item=r=>`<span><i style="background:var(--red)"></i>${esc(r.system_code)} CRITICAL · WAIT ${fmt(r.wait_ratio,2)}× · VACANCY ${fmt(r.vac_2024,1)}%</span>`;
   const html=crit.map(item).join('');$('#ticker').innerHTML=html+html;
