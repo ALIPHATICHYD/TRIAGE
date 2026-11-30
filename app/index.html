@@ -185,6 +185,75 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
 @media(max-width:860px){.chart,.calc{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.tile,.chip{transition:border-color .15s,opacity .15s}}
+
+/* ===== REVAMP v2: phosphor terminal. Dark only, ASCII, ordered dither, halftone, grain ===== */
+:root{color-scheme:dark}
+@supports (color:oklch(50% 0 0)){:root{
+--bg:oklch(14.5% .012 170);--panel:oklch(17.5% .014 170);--card:oklch(20% .015 170);--ink:oklch(94% .01 150);--muted:oklch(72% .02 160);
+--night:oklch(12% .013 170);--nightink:oklch(95% .01 150);--nightmuted:oklch(74% .02 160);--phos:oklch(84% .17 150);--phos-dim:oklch(60% .1 150);
+--red:oklch(66% .2 25);--amber:oklch(81% .15 80);--green:oklch(74% .17 150);--sel:oklch(94% .01 150);--line:rgb(255 255 255 / .09)}}
+body{background:var(--bg)}
+.alt{background:var(--panel)}
+.how{background:var(--night)}
+.band{position:relative}
+/* full-bleed ASCII field behind the hero */
+header.hero{min-height:min(100vh,940px);min-height:min(100dvh,940px)}
+.field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/.35),#000 55%);mask-image:linear-gradient(90deg,rgb(0 0 0/.35),#000 55%)}
+header.hero::before{z-index:1}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(in oklch 180deg,transparent,var(--night))}
+.monitor{background:rgb(8 14 12 / .72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgb(120 255 180 / .16);box-shadow:0 0 0 1px rgb(0 0 0/.4),0 30px 90px -30px rgb(0 0 0/.8),0 0 60px -20px oklch(70% .17 150 / .35)}
+.screen{height:clamp(220px,24vw,300px);background-color:oklch(11% .02 170)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(0 0 0/.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.live i{box-shadow:0 0 10px var(--phos)}
+@media(prefers-reduced-motion:no-preference){.live i{animation:blip 1.2s steps(2) infinite}@keyframes blip{50%{opacity:.25}}}
+header.hero h1{text-shadow:0 2px 30px rgb(0 0 0/.6)}
+.kpi{position:relative;border-top:0;padding:14px 14px 12px;border-radius:10px;background:rgb(10 17 15/.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid var(--line);overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--c);opacity:.9;-webkit-mask:var(--dmask) 0 0/auto 100% repeat-x;mask:var(--dmask) 0 0/auto 100% repeat-x;image-rendering:pixelated}
+.kpi b{margin-top:14px}
+.verdict{background:rgb(10 17 15/.85);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:0 10px 10px 0}
+/* ASCII section labels */
+.eyebrow{font-family:var(--mono);color:var(--phos-dim);font-size:12px;letter-spacing:.08em}
+.eyebrow .ix{color:var(--phos)}
+.eyebrow::after{content:" ──────────────────────";color:var(--line);letter-spacing:0;opacity:.9}
+header.hero .eyebrow::after{content:""}
+h2{letter-spacing:-.03em}
+/* ordered-dither section dividers */
+.dither{height:28px;position:relative;z-index:2;background:var(--dc,var(--phos));opacity:.55;-webkit-mask:var(--dmask) 0 0/auto 100% repeat-x;mask:var(--dmask) 0 0/auto 100% repeat-x;image-rendering:pixelated}
+.dither.flip{transform:scaleY(-1)}
+/* cards: dark depth via lighter surfaces, halftone on hover */
+.card,.step,.tile{background:var(--card)}
+.step,.tile,.find>div,.ucards>div{position:relative}
+.step::after,.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background-image:radial-gradient(rgb(255 255 255/.10) 1px,transparent 1.3px);background-size:5px 5px;-webkit-mask-image:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),#000,transparent 70%);mask-image:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),#000,transparent 70%);transition:opacity .2s}
+.step:hover::after,.tile:hover::after{opacity:1}
+.step:hover,.tile:hover{background:oklch(23.5% .016 170)}
+.step{border-radius:14px;padding:20px}
+.find>div{border-top:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+.find .abar{border-top:0;padding-top:0}
+.find>div::before{display:none;content:"";display:block;height:10px;margin:-16px -16px 12px;border-radius:12px 12px 0 0;background:var(--phos);opacity:.6;-webkit-mask:var(--dmask) 0 0/auto 100% repeat-x;mask:var(--dmask) 0 0/auto 100% repeat-x}
+.abar{font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--muted);margin:10px 0 0;white-space:pre;overflow:hidden}
+.abar i{font-style:normal;color:var(--phos)}.abar i.r{color:var(--red)}.abar i.a{color:var(--amber)}
+.ucards>div{border-top:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--phos);color:oklch(15% .02 170)}
+input[type=range]{accent-color:var(--phos)}
+.btn{border-color:rgb(255 255 255/.22)}.btn:hover{border-color:var(--phos)}
+tbody tr[aria-selected=true]{box-shadow:inset 3px 0 0 var(--phos)}
+.tip{background:oklch(96% .01 150);color:oklch(15% .02 170);transform-origin:50% 100%;transform:translate(-50%,calc(-100% - 12px)) scale(.96);transition:opacity .12s,transform .12s;font-family:var(--mono);font-size:12px}
+.tip.on{transform:translate(-50%,calc(-100% - 12px)) scale(1)}
+.synth{font-family:var(--mono);font-size:11.5px;color:var(--muted);opacity:.85;margin-top:8px;letter-spacing:.01em}
+.synth::before{content:"※ "}
+/* copy-link button with blur swap (checklist rule 7) */
+.copy{display:inline-grid;place-items:center;font:600 13px/1 var(--mono);min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;margin-left:10px;vertical-align:middle}
+.copy span{grid-area:1/1;transition:opacity .22s,filter .22s,transform .22s}
+.copy .b{opacity:0;filter:blur(4px);transform:scale(.9)}
+.copy.done .a{opacity:0;filter:blur(4px);transform:scale(.9)}.copy.done .b{opacity:1;filter:none;transform:none;color:var(--phos)}
+@media(prefers-reduced-motion:reduce){.copy span{transition:none}}
+/* ASCII footer wordmark */
+.foot{background:var(--night);border-top:1px solid var(--line);overflow:hidden}
+.asciimark{margin:0 0 18px;font:700 clamp(5px,.95vw,12px)/1 var(--mono);letter-spacing:0;white-space:pre;background:linear-gradient(in oklch 90deg,var(--red),var(--amber) 50%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;overflow:hidden}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.foot .synthline{font-family:var(--mono);font-size:12.5px;color:var(--ink);border:1px dashed rgb(255 255 255/.2);padding:8px 12px;border-radius:8px;display:inline-block;margin-top:12px}
+/* timing under 300ms */
+@media(prefers-reduced-motion:no-preference){.js .reveal{transition-duration:.28s}}
 </style>
 </head>
 <body>
@@ -192,6 +261,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
 <nav class="top" aria-label="Sections"><div class="progress" id="prog"></div><div class="wrap"><a class="brand" href="#top" aria-label="Triage, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></a><a href="#story">Story</a><a href="#board">Board</a><a href="#map">Regions</a><a href="#how">How it works</a><a href="#method">Method</a><a class="navcta" href="https://github.com/ALIPHATICHYD/TRIAGE">GitHub ↗</a></div></nav>
 
 <header class="hero band" id="top">
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hgrid">
       <div>
@@ -245,6 +315,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
     <p class="lede">Each tile is a country; each bar segment is one of its regions. Click a country to open its chart.</p>
     <div class="legend"><span class="tag" style="--c:var(--red)">Critical</span><span class="tag" style="--c:var(--amber)">Recovering</span><span class="tag" style="--c:var(--green)">Resilient</span></div>
     <div class="board" id="tiles" aria-label="Countries by WHO region"></div>
+    <p class="synth">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p>
   </div>
 </section>
 
@@ -255,6 +326,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
     <div class="filters" id="mapFilters" role="group" aria-label="Show triage groups"></div>
     <div class="fig" id="mapFig" style="height:clamp(320px,46vw,480px);margin-top:12px"><svg id="mapSvg" role="img" aria-label="Scatter of 212 regions: vacancy rate against elective wait ratio"></svg><div class="tip" id="mapTip"></div></div>
     <p class="note">Dashed line: waits back to the 2018–2019 level. Colour is the triage group, which also uses emergency care and burnout, so a few dots sit among another colour.</p>
+    <p class="synth">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p>
   </div>
 </section>
 
@@ -268,7 +340,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
         <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="elective_wait_weeks" aria-pressed="true">Elective wait</button><button type="button" data-m="ed_4hr_pct" aria-pressed="false">Emergency 4-hour</button></div>
         <h3 id="figTitle">Median elective wait, weeks</h3>
         <div class="fig" id="fig" style="height:300px;margin-top:8px"><svg id="svg" role="img" aria-label="Country trend over time"></svg><div class="tip" id="tip"></div></div>
-        <p class="note">Solid line: this country. Dashed: average of all 32 countries. Shading: acute pandemic, then recovery.</p>
+        <p class="note">Solid line: this country. Dashed: average of all 32 countries. Shading: acute pandemic, then recovery.</p><p class="synth">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p>
       </div>
       <div>
         <h3>Regions</h3>
@@ -295,7 +367,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
           <div class="ctl"><label for="vac">Cut vacancy rate by <output id="vacO"></output></label><input id="vac" type="range" min="0" max="10" step="0.1" value="0"></div>
           <div class="btns"><button class="btn" id="benchMed" type="button">Match country median</button><button class="btn" id="benchBest" type="button">Match best region in country</button></div>
         </div>
-        <div class="result" id="result"></div>
+        <div><div class="result" id="result"></div><p class="synth">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p></div>
       </div>
     </div>
   </div>
@@ -305,6 +377,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
   <div class="wrap">
     <h2>What the data says</h2>
     <div class="find" id="find"></div>
+    <p class="synth">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p>
   </div>
 </section>
 
@@ -357,7 +430,7 @@ header.hero h1{font-size:clamp(38px,5.2vw,74px);max-width:none}
   </div>
 </section>
 
-<footer class="band foot"><div class="wrap"><div class="fbrand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></div><p class="note">Team Alpha: Fuad Adegoke (lead), Joseph Afolayan, Abdullah Oyetoro · <a href="https://github.com/ALIPHATICHYD/TRIAGE">Source on GitHub</a></p><p class="note">Synthetic data simulated for the 10Alytics Global Hackathon 2026, Health track. Not real-world figures; regions are fictional and only country names and reference attributes are real. </p></div></footer>
+<footer class="band foot"><div class="wrap"><pre class="asciimark" id="amark" aria-hidden="true"></pre><div class="fgrid"><div><div class="fbrand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></div><p class="note">Team Alpha: Fuad Adegoke (lead), Joseph Afolayan, Abdullah Oyetoro · <a href="https://github.com/ALIPHATICHYD/TRIAGE">Source on GitHub</a></p></div><p class="note" style="font-family:var(--mono)">10Alytics Global Hackathon 2026 · Health track</p></div><p class="synthline">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p><p class="note">Regions are fictional; only country names and reference attributes are real.</p></div></footer>
 
 <script>
 {
@@ -368,7 +441,7 @@ const ORDER=['Critical','Recovering','Resilient'];const COL={Critical:'var(--red
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let D,state={hover:null,drawn:null,iso:'GBR',sys:null,metric:'elective_wait_weeks',show:new Set(ORDER)};
 
-splitHead();heartbeat();
+ditherMask();splitHead();heartbeat();chrome();
 fetch('data.json').then(r=>r.json()).then(data=>{D=data;init()}).catch(()=>{$('#tiles').innerHTML='<p class="empty">The data file did not load. Refresh the page to try again.</p>'});
 
 function init(){
@@ -403,36 +476,62 @@ function enhance(){
 
 function splitHead(){const h=$('#h1');h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('in')))}
 function heartbeat(){
-  const cv=$('#ascii'),ctx=cv.getContext('2d'),hero=$('.screen');let W,H,cols,rows,cw=11,ch=18,dpr=Math.min(2,devicePixelRatio||1),mx=-1e4,my=-1e4,run=true,t0=performance.now();
+  trace($('#ascii'),$('.screen'),{cw:8,ch:12,base:.6,amp:.44,period:.55,glow:1,noise:.07,mouse:true});
+  trace($('#field'),$('header.hero'),{cw:11,ch:16,base:.74,amp:.3,period:.42,glow:.55,noise:.045,mouse:true,ghost:true});
+}
+function trace(cv,box,o){
+  if(!cv||!box)return;const ctx=cv.getContext('2d');let W,H,cols,rows,dpr=Math.min(2,devicePixelRatio||1),mx=-1e4,my=-1e4,run=true,t0=performance.now();
   const RAMP=' .·:-=+*#%@';
   const g=(p,c,w)=>Math.exp(-((p-c)**2)/(2*w*w));
   const ecg=p=>0.12*g(p,.18,.03)-0.18*g(p,.36,.012)+1.0*g(p,.40,.011)-0.3*g(p,.44,.012)+0.28*g(p,.64,.045);
-  function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cw=9;ch=14;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`${ch*0.72}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';if(reduced&&typeof draw==='function')draw(2.4)}
-  size();new ResizeObserver(size).observe(hero);
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-  hero.addEventListener('pointerleave',()=>{mx=my=-1e4});
-  new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduced)requestAnimationFrame(frame)}).observe(hero);
+  const cw=o.cw,ch=o.ch;
+  function size(){const r=box.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`600 ${ch*0.78}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';if(reduced)draw(2.4)}
+  size();new ResizeObserver(size).observe(box);
+  if(o.mouse){box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});box.addEventListener('pointerleave',()=>{mx=my=-1e4})}
+  new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduced)requestAnimationFrame(frame)}).observe(box);
   function frame(now){draw((now-t0)/1000);if(run&&!reduced)requestAnimationFrame(frame)}
   function draw(t){
-    const base=H*0.62,amp=H*0.42,period=Math.max(220,W*0.55),speed=W<600?70:90;
+    const base=H*o.base,amp=H*o.amp,period=Math.max(220,W*o.period),speed=W<600?70:110,sweep=((t*speed*1.6)%(W+200))-100;
     ctx.clearRect(0,0,W,H);
     for(let i=0;i<cols;i++){
-      const x=i*cw,ph=(((x+t*speed)/period)%1+1)%1,yl=base-amp*ecg(ph);
-      const head=((t*speed)%period);
+      const x=i*cw,ph=(((x+t*speed)/period)%1+1)%1,e=ecg(ph),yl=base-amp*e,ph1=(((x+cw+t*speed)/period)%1+1)%1,yn=base-amp*ecg(ph1),lo=Math.min(yl,yn),hi=Math.max(yl,yn),yl2=o.ghost?H*.30-amp*.5*ecg((ph+.37)%1):-1e4;
+      const sd=Math.abs(x-sweep),sw=o.ghost?Math.exp(-(sd*sd)/(2*90*90)):0;
       for(let j=0;j<rows;j++){
-        const y=j*ch+ch/2,d=Math.abs(y-yl);
-        let v=Math.exp(-(d*d)/(2*(ch*0.9)**2))+0.18*Math.exp(-(d*d)/(2*(ch*4)**2));
-        const md=Math.hypot(x-mx,y-my);v+=0.7*Math.exp(-(md*md)/(2*60*60));
-        v+=(Math.sin(i*12.9898+j*78.233+Math.floor(t*8))*43758.5453%1+1)%1*0.06;
+        const y=j*ch+ch/2,d=y<lo?lo-y:y>hi?y-hi:0,d2=Math.abs(y-yl2);
+        let v=o.glow*(Math.exp(-(d*d)/(2*(ch*0.5)**2))+0.16*Math.exp(-(d*d)/(2*(ch*3.5)**2)))+0.35*Math.exp(-(d2*d2)/(2*(ch*.7)**2));
+        if(o.mouse){const md=Math.hypot(x-mx,y-my);v+=0.6*Math.exp(-(md*md)/(2*70*70))}
+        const n=(Math.sin(i*12.9898+j*78.233+Math.floor(t*6))*43758.5453%1+1)%1;
+        v+=n*o.noise*(1+sw*3)+(((i+j)&3)===0?o.noise*.6:0);
         if(v<0.05)continue;
         const k=Math.min(RAMP.length-1,Math.floor(v*(RAMP.length-1)));
-        const hot=d<ch*1.4&&ecg(ph)>0.2;
-        ctx.fillStyle=hot?`rgba(255,99,99,${Math.min(1,.55+v)})`:`rgba(120,230,170,${Math.min(.95,.16+v*.8)})`;
+        const hot=d<ch*1.3&&(e>0.2||hi-lo>ch*1.5);
+        ctx.fillStyle=hot?`rgba(255,96,96,${Math.min(1,.6+v)})`:`rgba(110,240,170,${Math.min(.95,.12+v*.85)})`;
         ctx.fillText(RAMP[k],x,j*ch);
       }
     }
   }
   if(reduced)draw(2.4);else requestAnimationFrame(frame);
+}
+function ditherMask(){
+  /* 4x4 Bayer ordered dither: a horizontal-strip mask that fades from solid (top) to empty (bottom) */
+  const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],w=64,h=16,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=1-j/(h-1),on=v*16>B[(j%4)*4+(i%4)]+.5,k=(j*w+i)*4;im.data[k+3]=on?255:0}
+  x.putImageData(im,0,0);document.documentElement.style.setProperty('--dmask',`url(${c.toDataURL()})`);
+}
+function chrome(){
+  const secs=[['story','Story'],['board','Board'],['map','Regions'],['chart','Country'],['region','Briefing'],['findings','Findings'],['how','Engine'],['scale','Scale'],['method','Method']];
+  secs.forEach(([id,l],n)=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector('.wrap');let e=w.querySelector(':scope > .eyebrow, :scope > .card > .eyebrow');
+    const lab=`<span class="ix">[${String(n+1).padStart(2,'0')}]</span> ${esc(l.toUpperCase())}`;
+    if(e)e.innerHTML=`<span class="ix">[${String(n+1).padStart(2,'0')}]</span> ${esc(e.textContent.toUpperCase())}`;else{e=document.createElement('div');e.className='eyebrow';e.innerHTML=lab;w.prepend(e)}
+    const cols=['var(--phos)','var(--red)','var(--amber)','var(--green)'];const d=document.createElement('div');d.className='dither'+(n%2?' flip':'');d.setAttribute('aria-hidden','true');d.style.setProperty('--dc',cols[n%4]);if(n>0)sec.before(d)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(asciiMark);
+}
+function asciiMark(){
+  const el=$('#amark');if(!el)return;const cols=150,rows=22,c=document.createElement('canvas');c.width=cols;c.height=rows;const x=c.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,cols,rows);x.fillStyle='#fff';x.font=`800 ${rows*1.05}px 'Atkinson Hyperlegible',system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='center';x.fillText('TRIAGE',cols/2,rows/2+1);
+  const d=x.getImageData(0,0,cols,rows).data,R=' .:-=+*#%@';let out='';
+  for(let j=0;j<rows;j++){for(let i=0;i<cols;i++){const v=d[(j*cols+i)*4]/255;out+=R[Math.min(R.length-1,Math.floor(v*(R.length-1)))]}out+='\n'}
+  el.textContent=out;
 }
 function extras(){
   const top=D.regions.slice().sort((a,b)=>b.strain_pct-a.strain_pct||b.wait_ratio-a.wait_ratio)[0];$('#mName').textContent=top.system_code;$('#mWait').textContent=fmt(top.wait_ratio,2)+'×';$('#mVac').textContent=fmt(top.vac_2024,1)+'%';$('#mBurn').textContent=fmt(top.burn_2024,1);
@@ -446,7 +545,7 @@ function extras(){
 function countUp(el){
   if(el.dataset.done||reduced)return;el.dataset.done=1;
   const txt=el.textContent,m=txt.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);if(!m)return;
-  const target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=performance.now(),dur=900;
+  const target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=performance.now(),dur=650;
   const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=m[1]+fmt(target*e,dec)+m[3];if(k<1)requestAnimationFrame(tick);else el.textContent=txt};
   requestAnimationFrame(tick);
 }
@@ -523,7 +622,8 @@ function drawMap(){
 }
 function renderRegion(){
   const r=cur();if(!r)return;const F=D.findings;
-  $('#rTitle').innerHTML=`${esc(r.system_name)} <span class="tag" style="--c:${COL[r.triage]};margin-left:8px;font-size:15px">${esc(r.triage)}</span>${r.critical_k4?'<span class="badge">Critical with 4 groups too</span>':''}`;
+  $('#rTitle').innerHTML=`${esc(r.system_name)} <span class="tag" style="--c:${COL[r.triage]};margin-left:8px;font-size:15px">${esc(r.triage)}</span>${r.critical_k4?'<span class="badge">Critical with 4 groups too</span>':''}<button class="copy" type="button" id="copyLink"><span class="a">Copy link</span><span class="b">Copied ✓</span></button>`;
+  $('#copyLink').onclick=e=>{const b=e.currentTarget;const u=location.origin+location.pathname+'#'+r.iso3;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{}).finally(()=>{b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1400)})};
   $('#metrics').innerHTML=[[fmt(r.wait_pre,1)+' → '+fmt(r.wait_2024,1),'Elective wait, weeks (2018–19 → 2024)'],[fmt(r.ed_pre,1)+' → '+fmt(r.ed_2024,1)+'%','Emergency 4-hour (2018–19 → 2024)'],[fmt(r.vac_2019,1)+' → '+fmt(r.vac_2024,1)+'%','Vacancies (2019 → 2024)'],[fmt(r.burn_2019,1)+' → '+fmt(r.burn_2024,1),'Burnout index (2019 → 2024)'],[fmt(r.alos_2024,1)+' days','Length of stay (country median '+fmt(r.alos_median,1)+', best '+fmt(r.alos_best,1)+')'],['$'+fmt(r.spend_2024),'Spending per person, 2024']]
     .map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   const acts=[];
@@ -552,7 +652,9 @@ function renderFindings(){
     [`${F.ed.y2022}% in ${F.ed.low_year}`,`Emergency 4-hour performance hit its low after the acute phase. It has improved since, to ${F.ed.y2024}% in 2024, but is still below the 2018–2019 level of ${F.ed.base1819}%.`],
     [`${F.capacity.regions_above_median} regions`,`keep patients longer than the median region in their own country, and ${F.capacity.readm_regions_above_median} readmit more. Shorter stays and fewer repeat admissions save bed-days, staff time and supplies.`],
     [`Burnout peaked at ${F.workforce.burnout_peak}`,`in ${F.workforce.burnout_peak_year}. Since then it fell ${F.workforce.other_hi_burn_drop_2022_24} points in other high-income countries but only ${F.workforce.uk_burn_drop_2022_24} in the UK.`]];
-  $('#find').innerHTML=items.map(([b,p])=>`<div><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('');
+  const bars=[[['2019',F.waits.y2019,20,''],['2021',F.waits.y2021,20,'r']],[['EU',F.uk_waits.eu2024,20,'a'],['UK',F.uk_waits.uk2024,20,'r']],[['EU %',F.workforce.eu_vac_2024,15,'a'],['UK %',F.workforce.uk_vac_2024,15,'r']],[['18-19',F.ed.base1819,100,''],[String(F.ed.low_year),F.ed.y2022,100,'r'],['2024',F.ed.y2024,100,'a']],[['/212',F.capacity.regions_above_median,212,'r']],[]];
+  const bar=([l,v,mx,c])=>{const n=Math.max(1,Math.round(Math.min(1,v/mx)*20));return `${esc(String(l).padEnd(5))} <i class="${c}">${'█'.repeat(n)}</i>${'░'.repeat(20-n)} ${esc(fmt(v,v%1?1:0))}`};
+  $('#find').innerHTML=items.map(([b,p],i)=>`<div><b>${esc(b)}</b><p>${esc(p)}</p>${bars[i]&&bars[i].length?`<div class="abar" aria-hidden="true">${bars[i].map(bar).join('\n')}</div>`:''}</div>`).join('');
 }
 function renderMethod(){
   const F=D.findings,tm=F.triage_means;
