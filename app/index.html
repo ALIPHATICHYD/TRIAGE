@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Triage: Health Systems After the Pandemic</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230c1614'/%3E%3Crect x='8' y='8.5' width='16' height='4' rx='2' fill='%23e5484d'/%3E%3Crect x='8' y='14' width='11' height='4' rx='2' fill='%23f5b82e'/%3E%3Crect x='8' y='19.5' width='6' height='4' rx='2' fill='%2330a46c'/%3E%3C/svg%3E">
+<meta name="description" content="Triage: which health systems are still struggling after the pandemic, and what to fix first. Team Alpha, 10Alytics Global Hackathon 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&display=swap">
 <style>
@@ -74,23 +76,87 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 summary{cursor:pointer;font-weight:650;min-height:52px;display:flex;align-items:center}details p{margin:0 0 16px;max-width:80ch}
 .alt{background:var(--panel)}.empty{color:var(--muted)}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:middle;letter-spacing:0}
+
+a{color:inherit}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--nightink)!important;padding:0!important;margin-right:12px}.brand b{margin:0!important}
+.logo{width:26px;height:26px;flex:none;color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn.solid{background:var(--nightink);color:var(--night);border-color:var(--nightink);display:inline-flex;align-items:center;text-decoration:none}
+.btn.ghost{color:var(--nightink);border-color:rgba(255,255,255,.35);display:inline-flex;align-items:center;text-decoration:none}
+.btn.solid:hover{transform:translateY(-1px)}.btn.ghost:hover{border-color:var(--nightink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.step .num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.step .big{font-family:var(--display);font-size:clamp(36px,4vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step:nth-child(1) .big{color:var(--ink)}.step:nth-child(2) .big,.step:nth-child(3) .big{color:var(--red)}.step:nth-child(4) .big{color:var(--green)}
+.step::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--line)}
+.step:nth-child(2)::after,.step:nth-child(3)::after{background:var(--red)}.step:nth-child(4)::after{background:var(--green)}
+.users{margin-top:36px}.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.ucards div{border-top:2px solid var(--ink);padding-top:10px}.ucards b{font-family:var(--display);font-size:20px;font-weight:650}.ucards p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.how{background:var(--night);color:var(--nightink)}.how .lede,.how .eyebrow{color:var(--nightmuted)}
+.pipe{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:p}
+.pipe li{counter-increment:p;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;position:relative}
+.pipe li::before{content:counter(p,decimal-leading-zero);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--nightmuted);margin-bottom:6px}
+.pipe li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--nightmuted);font-size:16px}
+.pipe b{display:block;font-family:var(--display);font-size:20px}.pipe span{display:block;font-size:14px;color:var(--nightmuted);margin-top:4px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:32px}
+.tech div{border-top:1px solid rgba(255,255,255,.2);padding-top:12px}.tech h3{font-size:17px}.tech p{margin:6px 0 0;color:var(--nightmuted);font-size:15px}
+.tech code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;color:var(--nightink)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.stack span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--nightink)}
+.foot{border-top:1px solid var(--line)}.fbrand{display:flex;align-items:center;gap:8px;margin-bottom:10px}.fbrand .logo{color:var(--ink)}.fbrand b{font-family:var(--display);font-size:20px}.foot p{margin:6px 0}
+.reveal{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+ .js .reveal.in{opacity:1;transform:none}
+ .js .steps .step:nth-child(2){transition-delay:.08s}.js .steps .step:nth-child(3){transition-delay:.16s}.js .steps .step:nth-child(4){transition-delay:.24s}
+ .tile{transition:border-color .15s,transform .15s,box-shadow .15s}.tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+ .line-draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+ @keyframes draw{to{stroke-dashoffset:0}}
+ #mapSvg circle{transition:r .2s}
+ .kpi b{transition:color .3s}
+}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:minmax(0,1fr)}.pipe li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.chart,.calc{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.tile,.chip{transition:border-color .15s,opacity .15s}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="wrap"><b>TRIAGE</b><a href="#board">Board</a><a href="#map">All regions</a><a href="#chart">Country</a><a href="#region">Region</a><a href="#findings">Findings</a><a href="#method">Method</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="wrap"><a class="brand" href="#top" aria-label="Triage, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></a><a href="#story">Story</a><a href="#board">Board</a><a href="#map">All regions</a><a href="#chart">Country</a><a href="#region">Region</a><a href="#findings">Findings</a><a href="#how">How it works</a><a href="#method">Method</a></div></nav>
 
-<header class="hero band">
+<header class="hero band" id="top">
   <div class="wrap">
-    <div class="eyebrow">212 health regions · 32 countries · 2018–2024</div>
+    <div class="eyebrow">Team Alpha · 10Alytics Global Hackathon 2026 · Health track</div>
     <h1>Which health systems are still bleeding after the pandemic?</h1>
     <p class="lede">Triage compares every region's 2024 condition with its own 2018–2019 baseline on four signs: elective backlog, emergency 4-hour performance, staff vacancies and burnout. Open a country, then a region, for its briefing and a length-of-stay calculator.</p>
     <div class="kpis" id="kpis"></div>
     <div class="verdict" id="verdict"></div>
+    <div class="cta"><a class="btn solid" href="#board">Open the triage board</a><a class="btn ghost" href="#story">Read the story first</a></div>
   </div>
 </header>
+
+<section class="band story" id="story">
+  <div class="wrap">
+    <div class="eyebrow">The story in four steps</div>
+    <h2>A pandemic doubled the queue. Some systems cleared it. Some never did.</h2>
+    <div class="steps">
+      <article class="step reveal"><span class="num">01</span><h3>The shock</h3><b class="big" data-count="17.0" data-dec="1" data-suffix=" wks">17.0 wks</b><p>Average wait for planned surgery and treatment in 2021, up from 9.0 weeks in 2019. ICU occupancy rose in every one of the 32 countries.</p></article>
+      <article class="step reveal"><span class="num">02</span><h3>The split</h3><b class="big" data-count="1.99" data-dec="2" data-suffix="×">1.99×</b><p>The UK's wait in 2024 compared with 2019. Sweden, Denmark, Finland and Germany were back within 10% of 2019 by late 2022.</p></article>
+      <article class="step reveal"><span class="num">03</span><h3>The pattern</h3><b class="big" data-count="1.9" data-dec="1" data-suffix="×">1.9×</b><p>The UK's vacancy rate against the EU's. Regions with more empty posts report more burnout (r = 0.58) and recovered more slowly. Growth in spending shows no link.</p></article>
+      <article class="step reveal"><span class="num">04</span><h3>The answer</h3><b class="big" data-count="212" data-dec="0" data-suffix="">212</b><p>Regions tagged Critical, Recovering or Resilient, each with a written briefing and a calculator, so a planner knows where to act first and what to fix.</p></article>
+    </div>
+    <div class="users reveal">
+      <h3>Who it is for</h3>
+      <div class="ucards">
+        <div><b>Health minister</b><p>Sees which regions are Critical and why, and sends recruitment money there first.</p></div>
+        <div><b>Regional health director</b><p>Gets a one-page briefing for their region with its top three actions.</p></div>
+        <div><b>Hospital operations lead</b><p>Compares length of stay and readmissions with the best peers in the same country.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="board">
   <div class="wrap">
@@ -161,6 +227,41 @@ summary{cursor:pointer;font-weight:650;min-height:52px;display:flex;align-items:
   </div>
 </section>
 
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="eyebrow">For technical judges</div>
+    <h2>How it works</h2>
+    <p class="lede">A reproducible Python pipeline turns the five hackathon CSVs into one static data file. The app runs entirely in the browser: no server, about 200 KB of data, loads in under a second.</p>
+    <ol class="pipe reveal">
+      <li><b>Data</b><span>5 CSVs · 212 regions · 5,936 region-quarters · annual workforce survey</span></li>
+      <li><b>Baseline</b><span>Each region against its own 2018–2019 average, so a region is judged against itself</span></li>
+      <li><b>4 signals</b><span>Wait ratio · change in ED 4-hour % · vacancy rate · burnout, standardised</span></li>
+      <li><b>Triage</b><span>k-means, k = 3, 50 starts; groups named by mean pressure</span></li>
+      <li><b>Decisions</b><span>Rule-based briefings, peer benchmarks and an arithmetic calculator</span></li>
+    </ol>
+    <div class="tech reveal">
+      <div><h3>Checked, not assumed</h3><p>Our analyst rebuilt every headline figure from the raw CSVs in a separate workbook. Groups match exactly: 15 / 79 / 118.</p></div>
+      <div><h3>Robust</h3><p>Refit with 4 groups: the most strained group still holds all 12 UK regions. Benchmarks tested against both the country median and the best region.</p></div>
+      <div><h3>What we refused to claim</h3><p>Spending and staffing did not predict waits out of sample (cross-validated R² near zero), so we show no forecast. No admissions data, so no "beds freed" count.</p></div>
+      <div><h3>Reproducible</h3><p><code>make all</code> rebuilds every chart and number; <code>make test</code> runs 7 checks on the headline figures. Code on <a href="https://github.com/ALIPHATICHYD/TRIAGE">GitHub</a>.</p></div>
+    </div>
+    <div class="stack reveal"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>matplotlib</span><span>pytest</span><span>Vanilla JS + SVG</span><span>Vercel</span></div>
+  </div>
+</section>
+
+<section class="band scale" id="scale">
+  <div class="wrap">
+    <div class="eyebrow">Impact and scale</div>
+    <h2>Built for the 32 countries here, ready for any health system with regional data.</h2>
+    <div class="ucards reveal">
+      <div><b>Any country</b><p>Triage needs only four signals per region: waits, emergency performance, vacancies and burnout. Most ministries already collect them.</p></div>
+      <div><b>Quarterly refresh</b><p>Drop in new CSVs, run one command, redeploy. Groups and briefings update on their own.</p></div>
+      <div><b>Less waste per patient</b><p>Every day cut from a stay and every avoided readmission saves bed-days, medicines, consumables, energy and clinical waste.</p></div>
+      <div><b>Next</b><p>Connect real open data, such as OECD health statistics or DHIS2 state data in Nigeria, and add admissions so capacity can be counted in beds.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band alt" id="method">
   <div class="wrap">
     <h2>How Triage measures it</h2>
@@ -175,7 +276,7 @@ summary{cursor:pointer;font-weight:650;min-height:52px;display:flex;align-items:
   </div>
 </section>
 
-<footer class="band"><div class="wrap note">Synthetic data simulated for the 10Alytics Global Hackathon 2026, Health track. Not real-world figures; regions are fictional and only country names and reference attributes are real. Built by Team Alpha.</div></footer>
+<footer class="band foot"><div class="wrap"><div class="fbrand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></div><p class="note">Team Alpha: Fuad Adegoke (lead), Joseph Afolayan, Abdullah Oyetoro · <a href="https://github.com/ALIPHATICHYD/TRIAGE">Source on GitHub</a></p><p class="note">Synthetic data simulated for the 10Alytics Global Hackathon 2026, Health track. Not real-world figures; regions are fictional and only country names and reference attributes are real. </p></div></footer>
 
 <script>
 {
@@ -184,7 +285,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(n,d=0)=>Number(n).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
 const ORDER=['Critical','Recovering','Resilient'];const COL={Critical:'var(--red)',Recovering:'var(--amber)',Resilient:'var(--green)'};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let D,state={iso:'GBR',sys:null,metric:'elective_wait_weeks',show:new Set(ORDER)};
+let D,state={hover:null,drawn:null,iso:'GBR',sys:null,metric:'elective_wait_weeks',show:new Set(ORDER)};
 
 fetch('data.json').then(r=>r.json()).then(data=>{D=data;init()}).catch(()=>{$('#tiles').innerHTML='<p class="empty">The data file did not load. Refresh the page to try again.</p>'});
 
@@ -204,9 +305,25 @@ function init(){
   $('#mapFilters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;if(state.show.has(k)){if(state.show.size>1)state.show.delete(k)}else state.show.add(k);document.querySelectorAll('#mapFilters .chip').forEach(x=>x.setAttribute('aria-pressed',state.show.has(x.dataset.k)));drawMap()});
   ['los','rdm','vac'].forEach(id=>$('#'+id).addEventListener('input',calc));
   $('#benchMed').addEventListener('click',()=>bench('alos_median'));$('#benchBest').addEventListener('click',()=>bench('alos_best'));
-  renderFindings();renderMethod();
+  renderFindings();renderMethod();enhance();
   window.addEventListener('hashchange',route);route();
   new ResizeObserver(()=>{drawChart();drawMap()}).observe(document.body);
+}
+
+function enhance(){
+  document.documentElement.classList.add('js');
+  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);if(e.target.matches('[data-count]'))countUp(e.target);io.unobserve(e.target)}}),{threshold:.2}):null;
+  document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+  document.querySelectorAll('.kpi b').forEach(countUp);
+  $('#tiles').addEventListener('mouseover',e=>{const b=e.target.closest('.tile');state.hover=b?b.dataset.iso:null;drawMap()});
+  $('#tiles').addEventListener('mouseleave',()=>{state.hover=null;drawMap()});
+}
+function countUp(el){
+  if(el.dataset.done||reduced)return;el.dataset.done=1;
+  const txt=el.textContent,m=txt.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);if(!m)return;
+  const target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=performance.now(),dur=900;
+  const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=m[1]+fmt(target*e,dec)+m[3];if(k<1)requestAnimationFrame(tick);else el.textContent=txt};
+  requestAnimationFrame(tick);
 }
 function bench(k){const r=cur();$('#los').value=Math.min(2,Math.max(0,r.alos_2024-r[k])).toFixed(2);$('#rdm').value=Math.min(5,Math.max(0,r.readm_2024-r.readm_bench)).toFixed(2);calc()}
 function regionsOf(iso){return D.regions.filter(r=>r.iso3===iso)}
@@ -248,7 +365,8 @@ function drawChart(){
   const ph=D.phases,span=(p,f)=>{const i=ph.indexOf(p),j=ph.lastIndexOf(p);return `<rect x="${x(i-0.5)}" y="${m.t}" width="${x(j+0.5)-x(i-0.5)}" height="${ih}" fill="var(--ink)" opacity="${f}"/>`};
   let ticks='';for(let v=lo;v<=hi;v+=step)ticks+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}</text>`;
   (W<520?[0,12,24]:[0,4,8,12,16,20,24]).forEach(i=>ticks+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${D.quarters[i].slice(0,4)}</text>`);
-  svg.innerHTML=span('Acute Pandemic',.07)+span('Recovery',.035)+ticks+`<path d="${path(g)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3"/><path d="${path(s)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line id="xh" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" opacity="0"/><circle id="dot" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2" cx="${x(27)}" cy="${y(s[27])}"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+  svg.innerHTML=span('Acute Pandemic',.07)+span('Recovery',.035)+ticks+`<path d="${path(g)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3"/><path id="cline" d="${path(s)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line id="xh" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" opacity="0"/><circle id="dot" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2" cx="${x(27)}" cy="${y(s[27])}"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+  const cl=$('#cline');if(state.drawn!==state.iso+m0){state.drawn=state.iso+m0;const L=cl.getTotalLength();cl.style.setProperty('--len',L);cl.classList.add('line-draw')}
   const tip=$('#tip'),u=isWait?' weeks':'%';
   const move=e=>{const b=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-b.left,i=Math.max(0,Math.min(27,Math.round((px-m.l)/iw*27)));
     $('#xh').setAttribute('x1',x(i));$('#xh').setAttribute('x2',x(i));$('#xh').setAttribute('opacity',.6);$('#dot').setAttribute('cx',x(i));$('#dot').setAttribute('cy',y(s[i]));
@@ -269,7 +387,7 @@ function drawMap(){
   g+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">Vacancy rate 2024, % of clinical posts</text>`;
   g+=`<text transform="translate(12 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">2024 wait ÷ 2018–19 wait</text>`;
   const pts=R.filter(r=>state.show.has(r.triage)).sort((a,b)=>(a.iso3===state.iso)-(b.iso3===state.iso)||ORDER.indexOf(b.triage)-ORDER.indexOf(a.triage));
-  const dots=pts.map(r=>{const sel=r.system_id===state.sys,inC=r.iso3===state.iso;return `<circle cx="${x(r.vac_2024).toFixed(1)}" cy="${y(r.wait_ratio).toFixed(1)}" r="${sel?8:inC?6:4.5}" fill="${COL[r.triage]}" stroke="${sel||inC?'var(--ink)':'var(--bg)'}" stroke-width="${sel?2.5:inC?1.5:1.2}" data-id="${r.system_id}" style="cursor:pointer"><title>${esc(r.system_name)}</title></circle>`}).join('');
+  const hv=state.hover;const dots=pts.map(r=>{const sel=r.system_id===state.sys,inC=hv?r.iso3===hv:r.iso3===state.iso;return `<circle cx="${x(r.vac_2024).toFixed(1)}" cy="${y(r.wait_ratio).toFixed(1)}" r="${sel?8:inC?6:4.5}" fill="${COL[r.triage]}" stroke="${sel||inC?'var(--ink)':'var(--bg)'}" stroke-width="${sel?2.5:inC?1.5:1.2}" data-id="${r.system_id}" style="cursor:pointer"><title>${esc(r.system_name)}</title></circle>`}).join('');
   const s=cur();const lab=s&&state.show.has(s.triage)?`<text x="${x(s.vac_2024)>W-170?x(s.vac_2024)-12:x(s.vac_2024)+12}" y="${y(s.wait_ratio)+4}" text-anchor="${x(s.vac_2024)>W-170?'end':'start'}" font-size="13" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${esc(s.system_code)}</text>`:'';
   svg.innerHTML=g+dots+lab;
   const tip=$('#mapTip');
