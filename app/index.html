@@ -85,13 +85,11 @@ a{color:inherit}
 .btn.ghost{color:var(--nightink);border-color:rgba(255,255,255,.35);display:inline-flex;align-items:center;text-decoration:none}
 .btn.solid:hover{transform:translateY(-1px)}.btn.ghost:hover{border-color:var(--nightink)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
-.step{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.step{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
 .step .num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
 .step .big{font-family:var(--display);font-size:clamp(36px,4vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .step p{margin:0;color:var(--muted);font-size:15px}
 .step:nth-child(1) .big{color:var(--ink)}.step:nth-child(2) .big,.step:nth-child(3) .big{color:var(--red)}.step:nth-child(4) .big{color:var(--green)}
-.step::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--line)}
-.step:nth-child(2)::after,.step:nth-child(3)::after{background:var(--red)}.step:nth-child(4)::after{background:var(--green)}
 .users{margin-top:36px}.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
 .ucards div{border-top:2px solid var(--ink);padding-top:10px}.ucards b{font-family:var(--display);font-size:20px;font-weight:650}.ucards p{margin:6px 0 0;color:var(--muted);font-size:15px}
 .how{background:var(--night);color:var(--nightink)}.how .lede,.how .eyebrow{color:var(--nightmuted)}
@@ -354,13 +352,14 @@ function heartbeat(){
   const RAMP=' .·:-=+*#%@';
   const g=(p,c,w)=>Math.exp(-((p-c)**2)/(2*w*w));
   const ecg=p=>0.12*g(p,.18,.03)-0.18*g(p,.36,.012)+1.0*g(p,.40,.011)-0.3*g(p,.44,.012)+0.28*g(p,.64,.045);
-  function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cw=W<600?9:11;ch=W<600?15:18;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`${ch*0.72}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top'}
+  function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cw=W<600?9:11;ch=W<600?15:18;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`${ch*0.72}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';if(reduced&&typeof draw==='function')draw(2.4)}
   size();new ResizeObserver(size).observe(hero);
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
   hero.addEventListener('pointerleave',()=>{mx=my=-1e4});
   new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduced)requestAnimationFrame(frame)}).observe(hero);
-  function frame(now){
-    const t=(now-t0)/1000,base=H*(W<600?0.3:0.44),amp=H*(W<600?0.12:0.2),period=Math.max(380,W*0.42),speed=W<600?60:110;
+  function frame(now){draw((now-t0)/1000);if(run&&!reduced)requestAnimationFrame(frame)}
+  function draw(t){
+    const base=H*(W<600?0.3:0.44),amp=H*(W<600?0.12:0.2),period=Math.max(380,W*0.42),speed=W<600?60:110;
     ctx.clearRect(0,0,W,H);
     for(let i=0;i<cols;i++){
       const x=i*cw,ph=(((x+t*speed)/period)%1+1)%1,yl=base-amp*ecg(ph);
@@ -377,9 +376,8 @@ function heartbeat(){
         ctx.fillText(RAMP[k],x,j*ch);
       }
     }
-    if(run&&!reduced)requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if(reduced)draw(2.4);else requestAnimationFrame(frame);
 }
 function extras(){
   const crit=D.regions.filter(r=>r.triage==='Critical').sort((a,b)=>b.wait_ratio-a.wait_ratio);
