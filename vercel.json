@@ -1,0 +1,8 @@
+{
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "app",
+  "framework": null,
+  "cleanUrls": true,
+  "headers": [{ "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] }]
+}

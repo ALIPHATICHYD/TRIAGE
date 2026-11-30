@@ -1,0 +1,206 @@
+{
+ "icu": {
+  "pre": 72.3,
+  "acute": 81.8,
+  "rise": 9.5,
+  "smallest": [
+   "Australia",
+   0.5
+  ],
+  "largest": [
+   "Egypt",
+   19.9
+  ]
+ },
+ "ed": {
+  "pre": 81.1,
+  "base1819": 81.2,
+  "low_q": "2022 Q3",
+  "low": 64.6,
+  "q2024q4": 72.2,
+  "y2022": 64.9,
+  "y2024": 71.5,
+  "low_year": 2022
+ },
+ "resp": {
+  "pre": 8.88,
+  "peak": 11.2,
+  "peak_q": "2021 Q1",
+  "back_q": "2023 Q1"
+ },
+ "waits": {
+  "y2019": 9.0,
+  "y2021": 17.0,
+  "median_ratio": 1.87,
+  "n_similar": 21,
+  "n": 32,
+  "max": [
+   "France",
+   3.2
+  ],
+  "min": [
+   "New Zealand",
+   1.19
+  ]
+ },
+ "nordic_back_within_10pct_of_2019": {
+  "Sweden": "2022 Q3",
+  "Norway": "2022 Q4",
+  "Denmark": "2022 Q3",
+  "Finland": "2022 Q3",
+  "Germany": "2022 Q3"
+ },
+ "uk_waits": {
+  "uk2019": 7.8,
+  "uk2024": 15.5,
+  "uk_x2019": 1.99,
+  "eu2019": 8.9,
+  "eu2024": 11.5,
+  "first_year_uk_above_eu": 2022
+ },
+ "spend": {
+  "uk_2024": 5307,
+  "eu_2024": 6126,
+  "gap_2024_pct": 13.4,
+  "uk_avg": 4781,
+  "eu_avg": 5537,
+  "gap_pct": -13.7,
+  "gap_each_year_pct": [
+   -13.7,
+   -14.0,
+   -13.7,
+   -13.5,
+   -14.0,
+   -13.4,
+   -13.4
+  ]
+ },
+ "workforce": {
+  "burnout_peak_year": 2022,
+  "burnout_peak": 72.3,
+  "burnout_2018": 58.1,
+  "burnout_2024": 63.7,
+  "vac_burn_r": 0.58,
+  "slope": 1.17,
+  "uk_vac_2024": 13.6,
+  "eu_vac_2024": 7.2,
+  "uk_eu_vac_ratio_2024": 1.9,
+  "uk_burn_drop_2022_24": 4.2,
+  "other_hi_burn_drop_2022_24": 8.8
+ },
+ "cvd": {
+  "African Region": [
+   2.59,
+   3.43
+  ],
+  "Eastern Mediterranean Region": [
+   6.06,
+   6.86
+  ],
+  "European Region": [
+   10.32,
+   11.21
+  ],
+  "Region of the Americas": [
+   8.2,
+   9.1
+  ],
+  "South-East Asia Region": [
+   4.45,
+   5.6
+  ],
+  "Western Pacific Region": [
+   8.84,
+   9.68
+  ]
+ },
+ "diabetes": {
+  "African Region": [
+   4.44,
+   5.18
+  ],
+  "Eastern Mediterranean Region": [
+   20.82,
+   21.48
+  ],
+  "European Region": [
+   6.16,
+   6.85
+  ],
+  "Region of the Americas": [
+   10.51,
+   11.18
+  ],
+  "South-East Asia Region": [
+   9.72,
+   10.49
+  ],
+  "Western Pacific Region": [
+   6.99,
+   7.71
+  ]
+ },
+ "cancer": {
+  "High income": {
+   "2018": 664.9,
+   "2024": 688.5,
+   "chg_pct": 3.5
+  },
+  "Low income": {
+   "2018": 77.1,
+   "2024": 68.4,
+   "chg_pct": -11.3
+  }
+ },
+ "triage": {
+  "Critical": 15,
+  "Recovering": 79,
+  "Resilient": 118
+ },
+ "triage_uk": {
+  "Critical": 12
+ },
+ "k4": {
+  "critical": 14,
+  "uk_critical": 12
+ },
+ "triage_means": {
+  "Critical": {
+   "wait_ratio": 1.93,
+   "ed_gap": -8.27,
+   "vac_2024": 13.21,
+   "burn_2024": 69.02
+  },
+  "Recovering": {
+   "wait_ratio": 1.28,
+   "ed_gap": -11.01,
+   "vac_2024": 8.98,
+   "burn_2024": 66.78
+  },
+  "Resilient": {
+   "wait_ratio": 1.23,
+   "ed_gap": -8.97,
+   "vac_2024": 6.67,
+   "burn_2024": 60.91
+  }
+ },
+ "capacity": {
+  "beds_total": 14068752,
+  "beds_freed": 559499,
+  "pct": 4.0,
+  "regions_with_gap": 158,
+  "regions_above_best": 180,
+  "regions_above_median": 105,
+  "gap_best_days_mean": 0.61,
+  "gap_median_days_mean": 0.2,
+  "gap_q25_days_mean": 0.34,
+  "readm_regions_above_median": 105
+ },
+ "recovery_vs_vacancy": {
+  "region_r": 0.43,
+  "country_r": 0.42,
+  "country_r_excl_uk": 0.16,
+  "spend_growth_r": -0.01
+ },
+ "efficiency_r2": 0.43
+}

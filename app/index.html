@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triage: Health Systems After the Pandemic</title>
+<style>
+/* VOICE: clinical and calm, like a ward handover sheet; numbers first, verdict in plain words.
+   IDEA: an emergency triage board, where every health region wears a red, amber or green tag.
+   COLOUR: ward-white paper, near-black ink, a night-blue header band; triage red/amber/green are the only hues and always carry a word.
+   LAYOUT: header verdict + KPIs -> the board -> the scatter of all 212 regions -> the patient chart (country, regions, region briefing + calculator) -> findings -> method. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1215);--panel:light-dark(#f4f5f7,#181c21);--ink:light-dark(#12161b,#e8ebee);--muted:light-dark(#566170,#a0a9b3);
+--line:light-dark(#dde1e6,#2a3037);--night:#0d1b2a;--nightink:#eef2f6;--nightmuted:#9fb0c2;
+--red:light-dark(#c62828,#ef5350);--amber:light-dark(#e9a20c,#f5b82e);--green:light-dark(#1b873f,#3fb950);--blue:light-dark(#1f6fd1,#4f9cf0);--sel:light-dark(#12161b,#e8ebee)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,60px);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.015em}h3{font-size:18px;font-weight:700}
+.lede{font-size:17px;color:var(--muted);max-width:70ch;margin:12px 0 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--night) 94%,transparent);backdrop-filter:blur(6px);color:var(--nightink)}
+nav.top .wrap{display:flex;align-items:center;gap:4px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav.top b{font-weight:800;letter-spacing:.04em;margin-right:14px;white-space:nowrap}
+nav.top a{color:var(--nightmuted);text-decoration:none;font-size:14px;font-weight:600;padding:0 10px;min-height:48px;display:flex;align-items:center;white-space:nowrap}
+nav.top a:hover,nav.top a:focus-visible{color:var(--nightink)}
+header.hero{background:var(--night);color:var(--nightink)}header.hero .lede{color:var(--nightmuted)}header.hero .eyebrow{color:var(--nightmuted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.kpi{border-top:4px solid var(--c);padding-top:10px}.kpi b{display:block;font-size:clamp(30px,3.8vw,46px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:14px;color:var(--nightmuted);margin-top:4px}
+.verdict{margin-top:26px;padding:14px 16px;border-left:4px solid var(--red);background:rgba(255,255,255,.06);max-width:80ch;font-size:16px}
+.board{display:grid;gap:22px;margin-top:24px}.reg h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1.5px solid transparent;border-radius:8px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:7px;min-height:76px}
+.tile:hover{border-color:var(--line)}.tile:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.tile[aria-pressed=true]{border-color:var(--sel)}
+.tile .n{font-weight:650;font-size:15px;line-height:1.2}.tile .s{font-size:13px;color:var(--muted)}
+.strip{display:flex;gap:2px;height:10px}.strip i{flex:1;border-radius:2px}
+.t-Critical{background:var(--red)}.t-Recovering{background:var(--amber)}.t-Resilient{background:var(--green)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}.tag::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=false]{opacity:.5}
+.chip:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fig{position:relative}.fig>svg{display:block;width:100%;height:100%}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .1s;z-index:2}
+.tip.on{opacity:1}
+.chart{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;margin-top:22px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 12px}
+.seg button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--muted);font-size:13px}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}tbody tr[aria-selected=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--sel)}
+.scroll{overflow-x:auto}
+.brief p{margin:0 0 10px}.brief ul{margin:6px 0 0;padding-left:20px}.brief li{margin-bottom:8px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.metrics div{border-top:1px solid var(--line);padding-top:6px}.metrics b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.metrics span{font-size:13px;color:var(--muted)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);align-items:start}
+.ctl{margin-bottom:12px}.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}.ctl label output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.result div{border-top:1px solid var(--line);padding-top:8px}.result div b{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.result div span{font-size:14px;color:var(--muted)}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:22px}
+.find div{border-top:4px solid var(--ink);padding-top:10px}.find b{font-size:26px;font-weight:800;display:block;line-height:1.15}.find p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--muted)}details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;min-height:52px;display:flex;align-items:center}details p{margin:0 0 16px;max-width:80ch}
+.alt{background:var(--panel)}.empty{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:middle;letter-spacing:0}
+@media(max-width:860px){.chart,.calc{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.tile,.chip{transition:border-color .15s,opacity .15s}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap"><b>TRIAGE</b><a href="#board">Board</a><a href="#map">All regions</a><a href="#chart">Country</a><a href="#region">Region</a><a href="#findings">Findings</a><a href="#method">Method</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="eyebrow">212 health regions · 32 countries · 2018–2024</div>
+    <h1>Which health systems are still bleeding after the pandemic?</h1>
+    <p class="lede">Triage compares every region's 2024 condition with its own 2018–2019 baseline on four signs: elective backlog, emergency 4-hour performance, staff vacancies and burnout. Open a country, then a region, for its briefing and a length-of-stay calculator.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</header>
+
+<section class="band" id="board">
+  <div class="wrap">
+    <h2>The triage board</h2>
+    <p class="lede">Each tile is a country; each bar segment is one of its regions. Click a country to open its chart.</p>
+    <div class="legend"><span class="tag" style="--c:var(--red)">Critical</span><span class="tag" style="--c:var(--amber)">Recovering</span><span class="tag" style="--c:var(--green)">Resilient</span></div>
+    <div class="board" id="tiles" aria-label="Countries by WHO region"></div>
+  </div>
+</section>
+
+<section class="band alt" id="map">
+  <div class="wrap">
+    <h2>Where every region sits</h2>
+    <p class="lede">Each dot is a region. Higher means waits are further above 2018–2019; further right means more empty posts. Hover for details; click a dot to open its briefing.</p>
+    <div class="filters" id="mapFilters" role="group" aria-label="Show triage groups"></div>
+    <div class="fig" id="mapFig" style="height:clamp(320px,46vw,480px);margin-top:12px"><svg id="mapSvg" role="img" aria-label="Scatter of 212 regions: vacancy rate against elective wait ratio"></svg><div class="tip" id="mapTip"></div></div>
+    <p class="note">Dashed line: waits back to the 2018–2019 level. Colour is the triage group, which also uses emergency care and burnout, so a few dots sit among another colour.</p>
+  </div>
+</section>
+
+<section class="band" id="chart" aria-live="polite">
+  <div class="wrap">
+    <div class="eyebrow">Country</div>
+    <h2 id="cTitle">Country</h2>
+    <p class="lede" id="cLede"></p>
+    <div class="chart">
+      <div>
+        <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="elective_wait_weeks" aria-pressed="true">Elective wait</button><button type="button" data-m="ed_4hr_pct" aria-pressed="false">Emergency 4-hour</button></div>
+        <h3 id="figTitle">Median elective wait, weeks</h3>
+        <div class="fig" id="fig" style="height:300px;margin-top:8px"><svg id="svg" role="img" aria-label="Country trend over time"></svg><div class="tip" id="tip"></div></div>
+        <p class="note">Solid line: this country. Dashed: average of all 32 countries. Shading: acute pandemic, then recovery.</p>
+      </div>
+      <div>
+        <h3>Regions</h3>
+        <div class="scroll"><table id="tbl"><thead><tr><th>Region</th><th>Triage</th><th>Wait vs 2018–19</th><th>ED 4h</th><th>Vacancy</th><th>Efficiency</th></tr></thead><tbody></tbody></table></div>
+        <p class="note">Efficiency: percentile among all regions (100 = most performance for its spending, staff and beds).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="region">
+  <div class="wrap">
+    <div class="card">
+      <div class="eyebrow">Region briefing</div>
+      <h2 id="rTitle" style="font-size:clamp(22px,2.6vw,30px)">Region</h2>
+      <div class="metrics" id="metrics"></div>
+      <div class="brief" id="brief"></div>
+      <div class="calc">
+        <div>
+          <h3>Length-of-stay calculator</h3>
+          <p class="note">Arithmetic, not a forecast. The dataset has no admissions or occupied bed-days, so results are per 1,000 stays, or a share of bed-days if admissions stay the same.</p>
+          <div class="ctl"><label for="los">Shorten average stay by <output id="losO"></output></label><input id="los" type="range" min="0" max="2" step="0.01" value="0"></div>
+          <div class="ctl"><label for="rdm">Cut 30-day readmissions by <output id="rdmO"></output></label><input id="rdm" type="range" min="0" max="5" step="0.01" value="0"></div>
+          <div class="ctl"><label for="vac">Cut vacancy rate by <output id="vacO"></output></label><input id="vac" type="range" min="0" max="10" step="0.1" value="0"></div>
+          <div class="btns"><button class="btn" id="benchMed" type="button">Match country median</button><button class="btn" id="benchBest" type="button">Match best region in country</button></div>
+        </div>
+        <div class="result" id="result"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="findings">
+  <div class="wrap">
+    <h2>What the data says</h2>
+    <div class="find" id="find"></div>
+  </div>
+</section>
+
+<section class="band alt" id="method">
+  <div class="wrap">
+    <h2>How Triage measures it</h2>
+    <p class="lede">Every headline figure was recalculated independently in our verification workbook; the triage groups match it exactly.</p>
+    <div style="margin-top:18px">
+    <details open><summary>Triage groups</summary><p id="mTriage"></p></details>
+    <details><summary>Is the grouping robust?</summary><p id="mRobust"></p></details>
+    <details><summary>Efficiency</summary><p>Performance is the average standardised score of 2024 emergency 4-hour performance, elective wait (lower is better) and 30-day readmissions (lower is better). It is regressed on log spending per person and doctors, nurses and beds per 1,000 (R² = <span id="mR2"></span>). Efficiency is how far a region performs above or below what its inputs predict, shown as a percentile.</p></details>
+    <details><summary>Length of stay, and why there is no "beds freed" total</summary><p id="mLos"></p></details>
+    <details><summary>What the data cannot show</summary><p id="mLimits"></p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap note">Synthetic data simulated for the 10Alytics Global Hackathon 2026, Health track. Not real-world figures; regions are fictional and only country names and reference attributes are real. Built by Team Alpha.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ORDER=['Critical','Recovering','Resilient'];const COL={Critical:'var(--red)',Recovering:'var(--amber)',Resilient:'var(--green)'};
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let D,state={iso:'GBR',sys:null,metric:'elective_wait_weeks',show:new Set(ORDER)};
+
+fetch('data.json').then(r=>r.json()).then(data=>{D=data;init()}).catch(()=>{$('#tiles').innerHTML='<p class="empty">The data file did not load. Refresh the page to try again.</p>'});
+
+function init(){
+  const F=D.findings,t=F.triage;
+  $('#kpis').innerHTML=[[t.Critical,'regions Critical','var(--red)'],[t.Recovering,'Recovering','var(--amber)'],[t.Resilient,'Resilient','var(--green)'],[F.uk_waits.uk_x2019+'×','UK elective wait vs 2019','#ffffff']]
+    .map(([v,l,c])=>`<div class="kpi" style="--c:${c}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#verdict').innerHTML=`<b>Verdict.</b> All ${F.triage_uk.Critical} UK regions are Critical, whether regions are split into 3 groups or 4. The UK has ${F.workforce.uk_eu_vac_ratio_2024}× the EU vacancy rate on ${F.spend.gap_2024_pct}% less spending per person (2024). Across regions, staffing tracks slow recovery; growth in spending does not.`;
+  const regs={};D.countries.forEach(c=>{(regs[c.who_region]=regs[c.who_region]||[]).push(c)});
+  const order=['European Region','Region of the Americas','Western Pacific Region','African Region','South-East Asia Region','Eastern Mediterranean Region'];
+  $('#tiles').innerHTML=order.filter(k=>regs[k]).map(k=>`<div class="reg"><h3>${esc(k)}</h3><div class="tiles">${regs[k].map(tile).join('')}</div></div>`).join('');
+  $('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.iso,null,'#chart')});
+  $('#tbl tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)pick(+tr.dataset.id,true)});
+  $('#tbl tbody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const tr=e.target.closest('tr');if(tr)pick(+tr.dataset.id,true)}});
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{state.metric=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawChart()}));
+  $('#mapFilters').innerHTML=ORDER.map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="true"><span class="tag" style="--c:${COL[k]}">${k} (${t[k]})</span></button>`).join('');
+  $('#mapFilters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;if(state.show.has(k)){if(state.show.size>1)state.show.delete(k)}else state.show.add(k);document.querySelectorAll('#mapFilters .chip').forEach(x=>x.setAttribute('aria-pressed',state.show.has(x.dataset.k)));drawMap()});
+  ['los','rdm','vac'].forEach(id=>$('#'+id).addEventListener('input',calc));
+  $('#benchMed').addEventListener('click',()=>bench('alos_median'));$('#benchBest').addEventListener('click',()=>bench('alos_best'));
+  renderFindings();renderMethod();
+  window.addEventListener('hashchange',route);route();
+  new ResizeObserver(()=>{drawChart();drawMap()}).observe(document.body);
+}
+function bench(k){const r=cur();$('#los').value=Math.min(2,Math.max(0,r.alos_2024-r[k])).toFixed(2);$('#rdm').value=Math.min(5,Math.max(0,r.readm_2024-r.readm_bench)).toFixed(2);calc()}
+function regionsOf(iso){return D.regions.filter(r=>r.iso3===iso)}
+function tile(c){
+  const rs=regionsOf(c.iso3).slice().sort((a,b)=>ORDER.indexOf(a.triage)-ORDER.indexOf(b.triage));
+  const n=k=>rs.filter(r=>r.triage===k).length;const crit=n('Critical');
+  const sub=crit?`${crit} of ${rs.length} Critical`:n('Recovering')?`${n('Recovering')} of ${rs.length} Recovering`:`All ${rs.length} Resilient`;
+  return `<button class="tile" type="button" data-iso="${esc(c.iso3)}" aria-pressed="false"><span class="n">${esc(c.country_name)}</span><span class="strip" aria-hidden="true">${rs.map(r=>`<i class="t-${esc(r.triage)}"></i>`).join('')}</span><span class="s">${esc(sub)}</span></button>`;
+}
+function go(iso,sys,anchor){state.iso=iso;state.sys=sys;history.replaceState(null,'','#'+iso);route();if(anchor)$(anchor).scrollIntoView({behavior:reduced?'auto':'smooth'})}
+function route(){
+  const h=location.hash.slice(1).toUpperCase();
+  if(D.countries.some(c=>c.iso3===h)&&h!==state.iso){state.iso=h;state.sys=null}
+  document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',b.dataset.iso===state.iso));
+  renderCountry();drawMap();
+}
+function cur(){return D.regions.find(r=>r.system_id===state.sys)}
+function pick(id,scroll){const r=D.regions.find(x=>x.system_id===id);if(r.iso3!==state.iso){go(r.iso3,id)}else{state.sys=id;markRows();renderRegion();drawMap()}if(scroll)$('#region').scrollIntoView({behavior:reduced?'auto':'smooth'})}
+function avg(a){return a.reduce((x,y)=>x+y,0)/a.length}
+function renderCountry(){
+  const c=D.countries.find(x=>x.iso3===state.iso),rs=regionsOf(state.iso).slice().sort((a,b)=>b.wait_ratio-a.wait_ratio);
+  if(!state.sys||!rs.some(r=>r.system_id===state.sys))state.sys=rs[0].system_id;
+  const s=D.countrySeries[c.country_name].elective_wait_weeks,pre=avg(s.slice(0,8)),last=avg(s.slice(24,28));
+  const crit=rs.filter(r=>r.triage==='Critical').length;
+  $('#cTitle').textContent=c.country_name;
+  $('#cLede').textContent=`${c.income_group}, ${c.healthcare_model} model, ${fmt(c.population_millions,1)} million people. Elective waits averaged ${fmt(pre,1)} weeks in 2018–2019 and ${fmt(last,1)} weeks in 2024 (${fmt(last/pre,2)}×). ${crit?crit+' of '+rs.length+' regions are Critical.':'No region is Critical.'}`;
+  $('#tbl tbody').innerHTML=rs.map(r=>`<tr data-id="${r.system_id}" tabindex="0"><td>${esc(r.system_code)}</td><td><span class="tag" style="--c:${COL[r.triage]}">${esc(r.triage)}</span></td><td>${fmt(r.wait_ratio,2)}×</td><td>${fmt(r.ed_2024,1)}%</td><td>${fmt(r.vac_2024,1)}%</td><td>${fmt(r.efficiency_pct)}</td></tr>`).join('');
+  markRows();drawChart();renderRegion();
+}
+function markRows(){document.querySelectorAll('#tbl tbody tr').forEach(tr=>tr.setAttribute('aria-selected',+tr.dataset.id===state.sys))}
+function drawChart(){
+  if(!D)return;const svg=$('#svg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const m0=state.metric,isWait=m0==='elective_wait_weeks';
+  $('#figTitle').textContent=isWait?'Median elective wait, weeks':'Emergency patients seen within 4 hours, %';
+  const c=D.countries.find(x=>x.iso3===state.iso),s=D.countrySeries[c.country_name][m0],g=D.global[m0];
+  const m={l:38,r:14,t:12,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const all=[...s,...g],step=isWait?5:10,lo=isWait?0:Math.floor(Math.min(...all)/step)*step,hi=Math.ceil(Math.max(...all)/step)*step;
+  const x=i=>m.l+i/27*iw,y=v=>m.t+ih-(v-lo)/(hi-lo)*ih,path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+  const ph=D.phases,span=(p,f)=>{const i=ph.indexOf(p),j=ph.lastIndexOf(p);return `<rect x="${x(i-0.5)}" y="${m.t}" width="${x(j+0.5)-x(i-0.5)}" height="${ih}" fill="var(--ink)" opacity="${f}"/>`};
+  let ticks='';for(let v=lo;v<=hi;v+=step)ticks+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}</text>`;
+  (W<520?[0,12,24]:[0,4,8,12,16,20,24]).forEach(i=>ticks+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${D.quarters[i].slice(0,4)}</text>`);
+  svg.innerHTML=span('Acute Pandemic',.07)+span('Recovery',.035)+ticks+`<path d="${path(g)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3"/><path d="${path(s)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line id="xh" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" opacity="0"/><circle id="dot" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2" cx="${x(27)}" cy="${y(s[27])}"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/>`;
+  const tip=$('#tip'),u=isWait?' weeks':'%';
+  const move=e=>{const b=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-b.left,i=Math.max(0,Math.min(27,Math.round((px-m.l)/iw*27)));
+    $('#xh').setAttribute('x1',x(i));$('#xh').setAttribute('x2',x(i));$('#xh').setAttribute('opacity',.6);$('#dot').setAttribute('cx',x(i));$('#dot').setAttribute('cy',y(s[i]));
+    tip.innerHTML=`<b>${esc(D.quarters[i])}</b> · ${esc(D.phases[i])}<br>${esc(c.country_name)}: ${fmt(s[i],1)}${u}<br>All countries: ${fmt(g[i],1)}${u}`;tip.style.left=Math.max(90,Math.min(W-90,x(i)))+'px';tip.style.top=y(s[i])+'px';tip.classList.add('on')};
+  const out=()=>{tip.classList.remove('on');$('#xh').setAttribute('opacity',0);$('#dot').setAttribute('cx',x(27));$('#dot').setAttribute('cy',y(s[27]))};
+  const hit=$('#hit');hit.addEventListener('mousemove',move);hit.addEventListener('touchmove',move,{passive:true});hit.addEventListener('mouseleave',out);hit.addEventListener('touchend',out);
+}
+function drawMap(){
+  if(!D)return;const svg=$('#mapSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const m={l:50,r:16,t:14,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b,R=D.regions;
+  const xmin=Math.floor(Math.min(...R.map(r=>r.vac_2024))/2)*2,xmax=Math.ceil(Math.max(...R.map(r=>r.vac_2024))/2)*2;
+  const ymin=Math.floor(Math.min(...R.map(r=>r.wait_ratio))*2)/2,ymax=Math.ceil(Math.max(...R.map(r=>r.wait_ratio))*2)/2;
+  const x=v=>m.l+(v-xmin)/(xmax-xmin)*iw,y=v=>m.t+ih-(v-ymin)/(ymax-ymin)*ih;
+  const xs=W<520?4:2;
+  let g='';for(let v=xmin;v<=xmax;v+=xs)g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)"/><text x="${x(v)}" y="${m.t+ih+18}" text-anchor="middle" font-size="12" fill="var(--muted)">${v}%</text>`;
+  for(let v=ymin;v<=ymax+1e-9;v+=0.5)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v.toFixed(1)}×</text>`;
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(1)}" y2="${y(1)}" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
+  g+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">Vacancy rate 2024, % of clinical posts</text>`;
+  g+=`<text transform="translate(12 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">2024 wait ÷ 2018–19 wait</text>`;
+  const pts=R.filter(r=>state.show.has(r.triage)).sort((a,b)=>(a.iso3===state.iso)-(b.iso3===state.iso)||ORDER.indexOf(b.triage)-ORDER.indexOf(a.triage));
+  const dots=pts.map(r=>{const sel=r.system_id===state.sys,inC=r.iso3===state.iso;return `<circle cx="${x(r.vac_2024).toFixed(1)}" cy="${y(r.wait_ratio).toFixed(1)}" r="${sel?8:inC?6:4.5}" fill="${COL[r.triage]}" stroke="${sel||inC?'var(--ink)':'var(--bg)'}" stroke-width="${sel?2.5:inC?1.5:1.2}" data-id="${r.system_id}" style="cursor:pointer"><title>${esc(r.system_name)}</title></circle>`}).join('');
+  const s=cur();const lab=s&&state.show.has(s.triage)?`<text x="${x(s.vac_2024)>W-170?x(s.vac_2024)-12:x(s.vac_2024)+12}" y="${y(s.wait_ratio)+4}" text-anchor="${x(s.vac_2024)>W-170?'end':'start'}" font-size="13" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${esc(s.system_code)}</text>`:'';
+  svg.innerHTML=g+dots+lab;
+  const tip=$('#mapTip');
+  svg.onmousemove=e=>{const t=e.target.closest('circle');if(!t){tip.classList.remove('on');return}const r=D.regions.find(z=>z.system_id===+t.dataset.id);
+    tip.innerHTML=`<b>${esc(r.system_name)}</b><br>${esc(r.triage)} · wait ${fmt(r.wait_ratio,2)}× · vacancy ${fmt(r.vac_2024,1)}%<br>Burnout ${fmt(r.burn_2024,1)} · ED 4h ${fmt(r.ed_2024,1)}%`;tip.style.left=Math.max(120,Math.min(W-120,+t.getAttribute('cx')))+'px';tip.style.top=t.getAttribute('cy')+'px';tip.classList.add('on')};
+  svg.onmouseleave=()=>tip.classList.remove('on');
+  svg.onclick=e=>{const t=e.target.closest('circle');if(t)pick(+t.dataset.id,true)};
+}
+function renderRegion(){
+  const r=cur();if(!r)return;const F=D.findings;
+  $('#rTitle').innerHTML=`${esc(r.system_name)} <span class="tag" style="--c:${COL[r.triage]};margin-left:8px;font-size:15px">${esc(r.triage)}</span>${r.critical_k4?'<span class="badge">Critical with 4 groups too</span>':''}`;
+  $('#metrics').innerHTML=[[fmt(r.wait_pre,1)+' → '+fmt(r.wait_2024,1),'Elective wait, weeks (2018–19 → 2024)'],[fmt(r.ed_pre,1)+' → '+fmt(r.ed_2024,1)+'%','Emergency 4-hour (2018–19 → 2024)'],[fmt(r.vac_2019,1)+' → '+fmt(r.vac_2024,1)+'%','Vacancies (2019 → 2024)'],[fmt(r.burn_2019,1)+' → '+fmt(r.burn_2024,1),'Burnout index (2019 → 2024)'],[fmt(r.alos_2024,1)+' days','Length of stay (country median '+fmt(r.alos_median,1)+', best '+fmt(r.alos_best,1)+')'],['$'+fmt(r.spend_2024),'Spending per person, 2024']]
+    .map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const acts=[];
+  if(r.vac_2024>=9)acts.push(`<b>Recruit and retain first.</b> ${fmt(r.vac_2024,1)}% of clinical posts are empty. Across regions, more vacancies go with more burnout (r = ${F.workforce.vac_burn_r}) and slower backlog recovery (r = ${F.recovery_vs_vacancy.region_r}).`);
+  if(r.wait_ratio>=1.3)acts.push(`<b>Ring-fence elective capacity.</b> Waits are still ${fmt(r.wait_ratio,2)}× the 2018–2019 level.`);
+  const gm=r.alos_2024-r.alos_median;if(gm>0.05)acts.push(`<b>Speed up discharge.</b> Stays are ${fmt(gm,2)} days longer than the median region in ${esc(r.country_name)}: ${fmt(gm*1000)} bed-days per 1,000 stays.`);
+  if(r.readm_excess_per_1000>0.5)acts.push(`<b>Cut repeat admissions.</b> ${fmt(r.readm_excess_per_1000,0)} more readmissions per 1,000 discharges than the country median; each one repeats a stay's bed-days and supplies.`);
+  if(!acts.length)acts.push('<b>Hold the line.</b> This region is near its 2018–2019 level on every sign Triage tracks. Share its practices with Critical regions.');
+  $('#brief').innerHTML=`<p>Strain is higher than in ${fmt(Math.min(99,r.strain_pct))}% of regions; efficiency is in the ${ord(r.efficiency_pct)} percentile.</p><ul>${acts.slice(0,3).map(a=>`<li>${a}</li>`).join('')}</ul>`;
+  $('#vac').max=Math.max(0.1,r.vac_2024).toFixed(1);['los','rdm','vac'].forEach(id=>$('#'+id).value=0);calc();
+}
+function ord(n){n=Math.round(n);const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function calc(){
+  const r=cur();if(!r)return;const x=+$('#los').value,y=+$('#rdm').value,z=+$('#vac').value;
+  $('#losO').textContent=fmt(x,2)+' days';$('#rdmO').textContent=fmt(y,2)+' pts';$('#vacO').textContent=fmt(z,1)+' pts';
+  const L=r.alos_2024,staff=(r.doctors_2024+r.nurses_2024)*100,v=r.vac_2024,filled=staff*(v/(100-v)-(v-z)/(100-(v-z)));
+  $('#result').innerHTML=[[fmt(x*1000),'bed-days saved per 1,000 stays'],[fmt(x/L*100,1)+'%','fewer bed-days, if admissions stay the same'],[fmt(y*10),'fewer readmissions per 1,000 discharges'],[fmt(filled,0),'clinical posts filled per 100,000 people']]
+    .map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+function renderFindings(){
+  const F=D.findings;
+  const items=[
+    [`${F.waits.y2019} → ${F.waits.y2021} weeks`,`Average elective waits nearly doubled from 2019 to 2021 (+${Math.round((F.waits.y2021/F.waits.y2019-1)*100)}%); ${F.waits.n_similar} of ${F.waits.n} countries rose by 1.6 to 2.2×.`],
+    [`UK ${F.uk_waits.uk2024} vs EU ${F.uk_waits.eu2024} weeks`,`In 2024 the UK's elective wait was ${F.uk_waits.uk_x2019}× its 2019 level; the EU average was ${F.uk_waits.eu2024} weeks against ${F.uk_waits.eu2019} in 2019. All 12 UK regions are Critical.`],
+    [`${F.workforce.uk_eu_vac_ratio_2024}× the EU vacancy rate`,`UK vacancies were ${F.workforce.uk_vac_2024}% in 2024 against ${F.workforce.eu_vac_2024}% in the EU, on ${F.spend.gap_2024_pct}% less spending per person ($${fmt(F.spend.uk_2024)} vs $${fmt(F.spend.eu_2024)}).`],
+    [`${F.ed.y2022}% in ${F.ed.low_year}`,`Emergency 4-hour performance hit its low after the acute phase. It has improved since, to ${F.ed.y2024}% in 2024, but is still below the 2018–2019 level of ${F.ed.base1819}%.`],
+    [`${F.capacity.regions_above_median} regions`,`keep patients longer than the median region in their own country, and ${F.capacity.readm_regions_above_median} readmit more. Shorter stays and fewer repeat admissions save bed-days, staff time and supplies.`],
+    [`Burnout peaked at ${F.workforce.burnout_peak}`,`in ${F.workforce.burnout_peak_year}. Since then it fell ${F.workforce.other_hi_burn_drop_2022_24} points in other high-income countries but only ${F.workforce.uk_burn_drop_2022_24} in the UK.`]];
+  $('#find').innerHTML=items.map(([b,p])=>`<div><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('');
+}
+function renderMethod(){
+  const F=D.findings,tm=F.triage_means;
+  $('#mTriage').textContent=`For each region we compare 2024 averages with its own 2018–2019 baseline: the elective wait ratio and the change in emergency 4-hour performance, plus its 2024 vacancy rate and burnout index from the annual workforce survey. The four measures are standardised and grouped with k-means (k = 3, 50 starts, fixed seed). Groups are named by their average standardised pressure. Group means: Critical waits ${fmt(tm.Critical.wait_ratio,2)}× baseline with ${fmt(tm.Critical.vac_2024,1)}% vacancies; Recovering ${fmt(tm.Recovering.wait_ratio,2)}× and ${fmt(tm.Recovering.vac_2024,1)}%; Resilient ${fmt(tm.Resilient.wait_ratio,2)}× and ${fmt(tm.Resilient.vac_2024,1)}%. These are analytical groupings, not clinical grades.`;
+  $('#mRobust').textContent=`We refitted with four groups. The most strained group then holds ${F.k4.critical} regions, and all ${F.k4.uk_critical} UK regions stay in it. Regions that stay Critical under both settings carry a badge in their briefing.`;
+  $('#mR2').textContent=F.efficiency_r2;
+  $('#mLos').textContent=`The dataset has no admissions, discharges or occupied bed-days, so a count of beds released cannot be calculated. Instead we compare each region's 2024 average length of stay with the median region and the best region in its own country. ${F.capacity.regions_above_median} regions are above their country median and ${F.capacity.regions_above_best} are above their country's best. The calculator reports bed-days per 1,000 stays and the share of bed-days saved if admissions stay the same.`;
+  $('#mLimits').textContent=`This is descriptive analysis, not proof of cause. Spending growth and staffing levels do not predict waits in countries left out of a model (cross-validated R² near zero), so the calculator does arithmetic only. Regions with more vacancies recovered more slowly (r = ${F.recovery_vs_vacancy.region_r}), but across countries without the UK that link falls to r = ${F.recovery_vs_vacancy.country_r_excl_uk}. The dataset has no supply, procurement or waste figures. Cancer and chronic-disease figures are recorded rates and reflect diagnosis capacity as well as illness.`;
+}
+}
+</script>
+</body>
+</html>
