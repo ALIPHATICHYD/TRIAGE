@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230c1614'/%3E%3Crect x='8' y='8.5' width='16' height='4' rx='2' fill='%23e5484d'/%3E%3Crect x='8' y='14' width='11' height='4' rx='2' fill='%23f5b82e'/%3E%3Crect x='8' y='19.5' width='6' height='4' rx='2' fill='%2330a46c'/%3E%3C/svg%3E">
 <meta name="description" content="Triage: which health systems are still struggling after the pandemic, and what to fix first. Team Alpha, 10Alytics Global Hackathon 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* VOICE: clinical and calm, like a ward handover sheet; numbers first, verdict in plain words.
    IDEA: an emergency triage board, where every health region wears a red, amber or green tag.
@@ -15,14 +15,14 @@
    LAYOUT: header verdict + KPIs -> the board -> the scatter of all 212 regions -> the patient chart (country, regions, region briefing + calculator) -> findings -> method. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f5f0,#0f1215);--panel:light-dark(#efece5,#181c21);--card:light-dark(#ffffff,#161a1f);--ink:light-dark(#12161b,#e8ebee);--muted:light-dark(#566170,#a0a9b3);
---line:light-dark(#e2ddd3,#2a3037);--night:#0c1614;--nightink:#f1efe9;--nightmuted:#a9b5ae;--display:'Bricolage Grotesque',system-ui,sans-serif;
+--line:light-dark(#e2ddd3,#2a3037);--night:#0c1614;--nightink:#f1efe9;--nightmuted:#a9b5ae;--display:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;
 --red:light-dark(#c62828,#ef5350);--amber:light-dark(#e9a20c,#f5b82e);--green:light-dark(#1b873f,#3fb950);--blue:light-dark(#1f6fd1,#4f9cf0);--sel:light-dark(#12161b,#e8ebee)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 h1,h2,h3{line-height:1.04;text-wrap:balance;margin:0;font-family:var(--display)}h3{font-family:inherit}
-h1{font-size:clamp(40px,6.4vw,84px);font-weight:700;letter-spacing:-.035em;font-variation-settings:'opsz' 96;max-width:16ch}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:700;letter-spacing:-.035em;max-width:16ch}
 h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;letter-spacing:-.025em}h3{font-size:18px;font-weight:700}
 .lede{font-size:17px;color:var(--muted);max-width:70ch;margin:12px 0 0}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
