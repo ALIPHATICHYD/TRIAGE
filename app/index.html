@@ -255,6 +255,55 @@ tbody tr[aria-selected=true]{box-shadow:inset 3px 0 0 var(--phos)}
 .foot .synthline{font-family:var(--mono);font-size:12.5px;color:var(--ink);border:1px dashed rgb(255 255 255/.2);padding:8px 12px;border-radius:8px;display:inline-block;margin-top:12px}
 /* timing under 300ms */
 @media(prefers-reduced-motion:no-preference){.js .reveal{transition-duration:.28s}}
+
+/* monitor v3: bedside hardware, not a glass card */
+.monitor{border-radius:4px;padding:0;background:oklch(10% .008 170);border:1px solid rgb(255 255 255/.16);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden}
+.mbar{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);padding:9px 12px;border-bottom:1px solid rgb(255 255 255/.1)}
+.mbar b{color:var(--ink);font-weight:600}
+.alarm{background:var(--red);color:oklch(14% .02 25);font-weight:700;padding:4px 8px;letter-spacing:.12em}
+@media(prefers-reduced-motion:no-preference){.alarm{animation:alarm 1s steps(1) infinite}@keyframes alarm{50%{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}}}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) 148px}
+.monitor .screen{border:0;border-radius:0;border-right:1px solid rgb(255 255 255/.1);height:clamp(240px,24vw,300px);background-color:oklch(8% .01 170);background-image:linear-gradient(rgb(110 240 170/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(110 240 170/.05) 1px,transparent 1px);background-size:100% 24px,24px 100%}
+.lead,.spd{position:absolute;top:8px;font:500 10.5px/1 var(--mono);color:var(--phos-dim);letter-spacing:.08em;z-index:1}.lead{left:10px}.spd{right:10px}
+.vitals{margin:0;display:grid;grid-template-rows:repeat(3,1fr)}
+.vitals>div{padding:10px 12px;border-bottom:1px solid rgb(255 255 255/.1);display:flex;flex-direction:column;justify-content:space-between;gap:6px}.vitals>div:last-child{border-bottom:0}
+.vitals dt{font:600 11px/1 var(--mono);letter-spacing:.1em;display:flex;justify-content:space-between;gap:6px}.vitals dt small{font-weight:400;font-size:10px;opacity:.7;letter-spacing:.02em}
+.vitals dd{margin:0;font:600 clamp(26px,2.6vw,34px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right}
+.vr{color:var(--red)}.va{color:var(--amber)}.vw{color:var(--ink)}
+.monitor figcaption{font:400 11px/1.3 var(--mono);color:var(--muted);padding:9px 12px;border-top:1px solid rgb(255 255 255/.1);letter-spacing:.02em}
+.monitor .screen::after{opacity:.6}
+@media(max-width:600px){.mbody{grid-template-columns:minmax(0,1fr)}.monitor .screen{border-right:0;border-bottom:1px solid rgb(255 255 255/.1);height:200px}.vitals{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.vitals>div{border-bottom:0;border-right:1px solid rgb(255 255 255/.1)}.vitals>div:last-child{border-right:0}.vitals dt small{display:none}.vitals dd{text-align:left;font-size:24px}}
+
+/* v3: real patient monitor replaces ASCII everywhere */
+.field{top:auto;bottom:90px;height:260px;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+@media(max-width:960px){.field{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}}
+header.hero::before{background-image:var(--dglow);background-size:auto 100%;background-position:100% 0;background-repeat:no-repeat;image-rendering:pixelated;opacity:.32;-webkit-mask-image:none;mask-image:none}
+.pm{margin:0;background:#000;border:1px solid #2a2f33;border-radius:6px;overflow:hidden;font-family:var(--mono);box-shadow:0 0 0 6px #14181b,0 0 0 7px #2a2f33,0 30px 70px -30px #000}
+.pm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#0d1114;border-bottom:1px solid #22282c;font-size:11px;color:#9aa5ad;letter-spacing:.04em}
+.pm-top b{color:#fff;font-weight:600}
+.pm-alarm{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#b3261e;color:#fff;font:700 12px/1 var(--mono);letter-spacing:.06em}
+@media(prefers-reduced-motion:no-preference){.pm-alarm{animation:pa 1.4s steps(1) infinite}@keyframes pa{50%{background:#3a0d0b;color:#ff8a80}}}
+.pm-row{display:grid;grid-template-columns:minmax(0,1fr) 128px;border-bottom:1px solid #1a1f22}
+.pm-wave{position:relative;height:clamp(64px,6.4vw,82px)}
+.pm-wave canvas,.fstrip canvas{position:absolute;inset:0;width:100%;height:100%}
+.pm-wave span{position:absolute;left:8px;top:6px;font:600 11px/1 var(--mono)}
+.pm-num{border-left:1px solid #1a1f22;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:2px}
+.pm-num .h{display:flex;justify-content:space-between;font-size:11px;font-weight:600}.pm-num .h small{font-weight:400;color:#7d878e;font-size:10px}
+.pm-num b{font:600 clamp(24px,2.4vw,32px)/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.pm-num .lim{font-size:9.5px;color:#7d878e;text-align:right}
+.k1{color:#3ef07a}.k2{color:#3fd6f0}.k3{color:#f5d742}
+.pm figcaption{font:400 11px/1.3 var(--mono);color:#7d878e;padding:7px 10px;background:#0d1114}
+@media(max-width:520px){.pm-row{grid-template-columns:minmax(0,1fr) 96px}}
+.find .meters,.find .mrow{border-top:0;padding-top:0}
+.meters{margin-top:12px;display:grid;gap:6px}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;font:500 12px/1 var(--mono);color:var(--muted)}
+.mrow i{height:8px;background:rgb(255 255 255/.06);border-radius:2px;overflow:hidden}.mrow u{display:block;height:100%;background:var(--phos);border-radius:2px}
+.mrow.r u{background:var(--red)}.mrow.a u{background:var(--amber)}.mrow em{font-style:normal;text-align:right;color:var(--ink)}
+.fstrip{position:relative;height:90px;margin:0 0 22px;border:1px solid #22282c;border-radius:6px;background:#000;overflow:hidden}
+.fstrip span{position:absolute;left:12px;top:10px;font:600 11px/1 var(--mono);color:#3ef07a;letter-spacing:.1em}
+.eyebrow::after{content:"";display:inline-block;vertical-align:middle;width:160px;height:1px;background:var(--line);margin-left:10px}
+.find>div::before{content:none}
+@media(max-width:960px){header.hero::before{opacity:.16}}
 </style>
 </head>
 <body>
@@ -262,7 +311,7 @@ tbody tr[aria-selected=true]{box-shadow:inset 3px 0 0 var(--phos)}
 <nav class="top" aria-label="Sections"><div class="progress" id="prog"></div><div class="wrap"><a class="brand" href="#top" aria-label="Triage, back to top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></a><a href="#story">Story</a><a href="#board">Board</a><a href="#map">Regions</a><a href="#how">How it works</a><a href="#method">Method</a><a class="navcta" href="https://github.com/ALIPHATICHYD/TRIAGE">GitHub ↗</a></div></nav>
 
 <header class="hero band" id="top">
-  <canvas id="field" class="field" aria-hidden="true"></canvas>
+  <canvas id="field" class="field" data-pm="ecg" data-c="#3ef07a" data-a=".22" data-per="260" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hgrid">
       <div>
@@ -271,15 +320,13 @@ tbody tr[aria-selected=true]{box-shadow:inset 3px 0 0 var(--phos)}
         <p class="lede">Triage compares every region's 2024 condition with its own 2018–2019 baseline on four signs: elective backlog, emergency 4-hour performance, staff vacancies and burnout. Open a country, then a region, for its briefing and a length-of-stay calculator.</p>
         <div class="cta"><a class="btn solid" href="#board">Open the triage board<span aria-hidden="true">→</span></a><a class="btn ghost" href="#story">Read the story first</a></div>
       </div>
-      <figure class="monitor" aria-label="Patient monitor showing the most strained region">
-        <div class="mhead"><span class="live"><i></i>LIVE · <span id="mName">GBR-R07</span></span><span class="mtag">CRITICAL</span></div>
-        <div class="screen"><canvas id="ascii" aria-hidden="true"></canvas></div>
-        <div class="mstats">
-          <div><small>WAIT vs 2018–19</small><b id="mWait">2.14×</b></div>
-          <div><small>VACANCY</small><b id="mVac">17.3%</b></div>
-          <div><small>BURNOUT</small><b id="mBurn">72.2</b></div>
-        </div>
-        <figcaption>Most strained region in the dataset. Move your cursor over the trace.</figcaption>
+      <figure class="pm" aria-label="Patient monitor for the most strained region">
+        <div class="pm-top"><span>BED <b id="mName">GBR-R07</b> · <span id="mCountry">UNITED KINGDOM</span></span><span>2024 vs 2018–19</span></div>
+        <div class="pm-alarm"><span aria-hidden="true">▲▲▲</span><span>CRITICAL · WAIT <span id="mWaitA">2.14</span>× &gt; 1.30</span></div>
+        <div class="pm-row"><div class="pm-wave"><canvas data-pm="ecg" data-c="#3ef07a" aria-hidden="true"></canvas><span class="k1">WAIT</span></div><div class="pm-num k1"><div class="h">WAIT<small>× base</small></div><b id="mWait">2.14</b><div class="lim">ALARM &gt; 1.30</div></div></div>
+        <div class="pm-row"><div class="pm-wave"><canvas data-pm="pleth" data-c="#3fd6f0" aria-hidden="true"></canvas><span class="k2">VAC</span></div><div class="pm-num k2"><div class="h">VAC<small>%</small></div><b id="mVac">17.3</b><div class="lim">EU AVG <span id="mVacEU">7.2</span></div></div></div>
+        <div class="pm-row"><div class="pm-wave"><canvas data-pm="resp" data-c="#f5d742" aria-hidden="true"></canvas><span class="k3">BURN</span></div><div class="pm-num k3"><div class="h">BURN<small>index</small></div><b id="mBurn">72.2</b><div class="lim">2019 · <span id="mBurn19">64.7</span></div></div></div>
+        <figcaption>Most strained region in the dataset</figcaption>
       </figure>
     </div>
     <div class="kpis" id="kpis"></div>
@@ -431,7 +478,7 @@ tbody tr[aria-selected=true]{box-shadow:inset 3px 0 0 var(--phos)}
   </div>
 </section>
 
-<footer class="band foot"><div class="wrap"><pre class="asciimark" id="amark" aria-hidden="true"></pre><div class="fgrid"><div><div class="fbrand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></div><p class="note">Team Alpha: Fuad Adegoke (lead), Joseph Afolayan, Abdullah Oyetoro · <a href="https://github.com/ALIPHATICHYD/TRIAGE">Source on GitHub</a></p></div><p class="note" style="font-family:var(--mono)">10Alytics Global Hackathon 2026 · Health track</p></div><p class="synthline">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p><p class="note">Regions are fictional; only country names and reference attributes are real.</p></div></footer>
+<footer class="band foot"><div class="wrap"><div class="fstrip" aria-hidden="true"><canvas data-pm="ecg" data-c="#3ef07a" data-per="220"></canvas><span>TRIAGE · ALL BEDS MONITORED · 212 REGIONS</span></div><div class="fgrid"><div><div class="fbrand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/><rect x="8" y="8.5" width="16" height="4" rx="2" fill="#e5484d"/><rect x="8" y="14" width="11" height="4" rx="2" fill="#f5b82e"/><rect x="8" y="19.5" width="6" height="4" rx="2" fill="#30a46c"/></svg><b>triage</b></div><p class="note">Team Alpha: Fuad Adegoke (lead), Joseph Afolayan, Abdullah Oyetoro · <a href="https://github.com/ALIPHATICHYD/TRIAGE">Source on GitHub</a></p></div><p class="note" style="font-family:var(--mono)">10Alytics Global Hackathon 2026 · Health track</p></div><p class="synthline">Synthetic data simulated for the 10Alytics Global Hackathon 2026. Not real-world figures.</p><p class="note">Regions are fictional; only country names and reference attributes are real.</p></div></footer>
 
 <script>
 {
@@ -477,47 +524,30 @@ function enhance(){
 
 function splitHead(){const h=$('#h1');h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('in')))}
 function heartbeat(){
-  trace($('#ascii'),$('.screen'),{cw:8,ch:12,base:.6,amp:.44,period:.55,glow:1,noise:.07,mouse:true});
-  trace($('#field'),$('header.hero'),{cw:11,ch:16,base:.5,amp:.22,period:.42,glow:.45,noise:.03,mouse:false,ghost:false});
-}
-function trace(cv,box,o){
-  if(!cv||!box)return;const ctx=cv.getContext('2d');let W,H,cols,rows,dpr=Math.min(2,devicePixelRatio||1),mx=-1e4,my=-1e4,run=true,t0=performance.now();
-  const RAMP=' .·:-=+*#%@';
   const g=(p,c,w)=>Math.exp(-((p-c)**2)/(2*w*w));
-  const ecg=p=>0.12*g(p,.18,.03)-0.18*g(p,.36,.012)+1.0*g(p,.40,.011)-0.3*g(p,.44,.012)+0.28*g(p,.64,.045);
-  const cw=o.cw,ch=o.ch;
-  function size(){const r=box.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);ctx.font=`600 ${ch*0.78}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';if(reduced)draw(2.4)}
-  size();new ResizeObserver(size).observe(box);
-  if(o.mouse){box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});box.addEventListener('pointerleave',()=>{mx=my=-1e4})}
-  new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduced)requestAnimationFrame(frame)}).observe(box);
-  function frame(now){draw((now-t0)/1000);if(run&&!reduced)requestAnimationFrame(frame)}
-  function draw(t){
-    const base=H*o.base,amp=H*o.amp,period=Math.max(220,W*o.period),speed=W<600?70:110,sweep=((t*speed*1.6)%(W+200))-100;
-    ctx.clearRect(0,0,W,H);
-    for(let i=0;i<cols;i++){
-      const x=i*cw,ph=(((x+t*speed)/period)%1+1)%1,e=ecg(ph),yl=base-amp*e,ph1=(((x+cw+t*speed)/period)%1+1)%1,yn=base-amp*ecg(ph1),lo=Math.min(yl,yn),hi=Math.max(yl,yn),yl2=o.ghost?H*.30-amp*.5*ecg((ph+.37)%1):-1e4;
-      const sd=Math.abs(x-sweep),sw=o.ghost?Math.exp(-(sd*sd)/(2*90*90)):0;
-      for(let j=0;j<rows;j++){
-        const y=j*ch+ch/2,d=y<lo?lo-y:y>hi?y-hi:0,d2=Math.abs(y-yl2);
-        let v=o.glow*(Math.exp(-(d*d)/(2*(ch*0.5)**2))+0.16*Math.exp(-(d*d)/(2*(ch*3.5)**2)))+0.35*Math.exp(-(d2*d2)/(2*(ch*.7)**2));
-        if(o.mouse){const md=Math.hypot(x-mx,y-my);v+=0.6*Math.exp(-(md*md)/(2*70*70))}
-        const n=(Math.sin(i*12.9898+j*78.233+Math.floor(t*6))*43758.5453%1+1)%1;
-        v+=n*o.noise*(1+sw*3)+(((i+j)&3)===0?o.noise*.6:0);
-        if(v<0.05)continue;
-        const k=Math.min(RAMP.length-1,Math.floor(v*(RAMP.length-1)));
-        const hot=d<ch*1.3&&(e>0.2||hi-lo>ch*1.5);
-        ctx.fillStyle=hot?`rgba(255,96,96,${Math.min(1,.6+v)})`:`rgba(110,240,170,${Math.min(.95,.12+v*.85)})`;
-        ctx.fillText(RAMP[k],x,j*ch);
-      }
-    }
-  }
-  if(reduced)draw(2.4);else requestAnimationFrame(frame);
+  const F={ecg:p=>0.12*g(p,.18,.03)-0.18*g(p,.36,.012)+1.0*g(p,.40,.011)-0.3*g(p,.44,.012)+0.28*g(p,.64,.045),pleth:p=>.85*g(p,.3,.09)+.35*g(p,.55,.07)-.05,resp:p=>.5+.5*Math.sin(p*Math.PI*2-Math.PI/2)};
+  const PER={ecg:150,pleth:150,resp:420};
+  document.querySelectorAll('canvas[data-pm]').forEach(cv=>{
+    const f=F[cv.dataset.pm],col=cv.dataset.c,per=+cv.dataset.per||PER[cv.dataset.pm],al=+(cv.dataset.a||1),ctx=cv.getContext('2d'),box=cv.parentElement,dpr=Math.min(2,devicePixelRatio||1),sp=120,t0=performance.now();let W=0,H=0,run=true;
+    const y=X=>{const p=((X%per)+per)%per/per;return H*.8-(H*.62)*f(p)};
+    const draw=head=>{ctx.clearRect(0,0,W,H);ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineJoin='round';ctx.shadowColor=col;ctx.shadowBlur=6;
+      ctx.beginPath();for(let X=0;X<=head;X+=1.5)X?ctx.lineTo(X,y(X)):ctx.moveTo(X,y(X));ctx.stroke();
+      ctx.beginPath();let st=false;for(let X=head+26;X<=W;X+=1.5){const v=y(X-W);st?ctx.lineTo(X,v):(ctx.moveTo(X,v),st=true)}ctx.globalAlpha=al*.55;ctx.stroke();ctx.globalAlpha=al;
+      ctx.shadowBlur=0;ctx.fillStyle=col;ctx.beginPath();ctx.arc(head,y(head),2.6,0,7);ctx.fill();ctx.globalAlpha=1};
+    const size=()=>{W=box.clientWidth;H=cv.id==='field'?Math.min(box.clientHeight,260):box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw(reduced?W*.72:((performance.now()-t0)/1000*sp)%W)};
+    const frame=n=>{draw(((n-t0)/1000*sp)%W);if(run&&!reduced)requestAnimationFrame(frame)};
+    new ResizeObserver(size).observe(box);size();
+    new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!reduced)requestAnimationFrame(frame)}).observe(box);
+  });
 }
 function ditherMask(){
   /* 4x4 Bayer ordered dither: a horizontal-strip mask that fades from solid (top) to empty (bottom) */
   const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],w=64,h=16,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=1-j/(h-1),on=v*16>B[(j%4)*4+(i%4)]+.5,k=(j*w+i)*4;im.data[k+3]=on?255:0}
   x.putImageData(im,0,0);document.documentElement.style.setProperty('--dmask',`url(${c.toDataURL()})`);
+  const w2=400,h2=220,c2=document.createElement('canvas');c2.width=w2;c2.height=h2;const x2=c2.getContext('2d'),im2=x2.createImageData(w2,h2);
+  for(let j=0;j<h2;j++)for(let i=0;i<w2;i++){const v=Math.max(0,1-Math.hypot((i-w2)/w2*1.1,j/h2*1.4))*.9,k=(j*w2+i)*4;if(v*16>B[(j%4)*4+(i%4)]+.5){im2.data[k]=190;im2.data[k+1]=40;im2.data[k+2]=40;im2.data[k+3]=150}}
+  x2.putImageData(im2,0,0);document.documentElement.style.setProperty('--dglow',`url(${c2.toDataURL()})`);
 }
 function chrome(){
   const secs=[['story','Story'],['board','Board'],['map','Regions'],['chart','Country'],['region','Briefing'],['findings','Findings'],['how','Engine'],['scale','Scale'],['method','Method']];
@@ -525,17 +555,9 @@ function chrome(){
     const lab=`<span class="ix">[${String(n+1).padStart(2,'0')}]</span> ${esc(l.toUpperCase())}`;
     if(e)e.innerHTML=`<span class="ix">[${String(n+1).padStart(2,'0')}]</span> ${esc(e.textContent.toUpperCase())}`;else{e=document.createElement('div');e.className='eyebrow';e.innerHTML=lab;w.prepend(e)}
     const cols=['var(--phos)','var(--red)','var(--amber)','var(--green)'];const d=document.createElement('div');d.className='dither'+(n%2?' flip':'');d.setAttribute('aria-hidden','true');d.style.setProperty('--dc',cols[n%4]);if(n>0)sec.before(d)});
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(asciiMark);
-}
-function asciiMark(){
-  const el=$('#amark');if(!el)return;const cols=150,rows=22,c=document.createElement('canvas');c.width=cols;c.height=rows;const x=c.getContext('2d');
-  x.fillStyle='#000';x.fillRect(0,0,cols,rows);x.fillStyle='#fff';x.font=`800 ${rows*1.05}px 'Atkinson Hyperlegible',system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='center';x.fillText('TRIAGE',cols/2,rows/2+1);
-  const d=x.getImageData(0,0,cols,rows).data,R=' .:-=+*#%@';let out='';
-  for(let j=0;j<rows;j++){for(let i=0;i<cols;i++){const v=d[(j*cols+i)*4]/255;out+=R[Math.min(R.length-1,Math.floor(v*(R.length-1)))]}out+='\n'}
-  el.textContent=out;
 }
 function extras(){
-  const top=D.regions.slice().sort((a,b)=>b.strain_pct-a.strain_pct||b.wait_ratio-a.wait_ratio)[0];$('#mName').textContent=top.system_code;$('#mWait').textContent=fmt(top.wait_ratio,2)+'×';$('#mVac').textContent=fmt(top.vac_2024,1)+'%';$('#mBurn').textContent=fmt(top.burn_2024,1);
+  const top=D.regions.slice().sort((a,b)=>b.strain_pct-a.strain_pct||b.wait_ratio-a.wait_ratio)[0];$('#mName').textContent=top.system_code;$('#mCountry').textContent=top.country_name.toUpperCase();$('#mWait').textContent=fmt(top.wait_ratio,2);$('#mWaitA').textContent=fmt(top.wait_ratio,2);$('#mVac').textContent=fmt(top.vac_2024,1);$('#mBurn').textContent=fmt(top.burn_2024,1);$('#mBurn19').textContent=fmt(top.burn_2019,1);$('#mVacEU').textContent=D.findings.workforce.eu_vac_2024;
   const crit=D.regions.filter(r=>r.triage==='Critical').sort((a,b)=>b.wait_ratio-a.wait_ratio);
   const item=r=>`<span><i style="background:var(--red)"></i>${esc(r.system_code)} CRITICAL · WAIT ${fmt(r.wait_ratio,2)}× · VACANCY ${fmt(r.vac_2024,1)}%</span>`;
   const html=crit.map(item).join('');$('#ticker').innerHTML=html+html;
@@ -654,8 +676,8 @@ function renderFindings(){
     [`${F.capacity.regions_above_median} regions`,`keep patients longer than the median region in their own country, and ${F.capacity.readm_regions_above_median} readmit more. Shorter stays and fewer repeat admissions save bed-days, staff time and supplies.`],
     [`Burnout peaked at ${F.workforce.burnout_peak}`,`in ${F.workforce.burnout_peak_year}. Since then it fell ${F.workforce.other_hi_burn_drop_2022_24} points in other high-income countries but only ${F.workforce.uk_burn_drop_2022_24} in the UK.`]];
   const bars=[[['2019',F.waits.y2019,20,''],['2021',F.waits.y2021,20,'r']],[['EU',F.uk_waits.eu2024,20,'a'],['UK',F.uk_waits.uk2024,20,'r']],[['EU %',F.workforce.eu_vac_2024,15,'a'],['UK %',F.workforce.uk_vac_2024,15,'r']],[['18-19',F.ed.base1819,100,''],[String(F.ed.low_year),F.ed.y2022,100,'r'],['2024',F.ed.y2024,100,'a']],[['/212',F.capacity.regions_above_median,212,'r']],[]];
-  const bar=([l,v,mx,c])=>{const n=Math.max(1,Math.round(Math.min(1,v/mx)*20));return `${esc(String(l).padEnd(5))} <i class="${c}">${'█'.repeat(n)}</i>${'░'.repeat(20-n)} ${esc(fmt(v,v%1?1:0))}`};
-  $('#find').innerHTML=items.map(([b,p],i)=>`<div><b>${esc(b)}</b><p>${esc(p)}</p>${bars[i]&&bars[i].length?`<div class="abar" aria-hidden="true">${bars[i].map(bar).join('\n')}</div>`:''}</div>`).join('');
+  const bar=([l,v,mx,c])=>`<div class="mrow ${c}"><span>${esc(l)}</span><i><u style="width:${Math.max(2,Math.min(100,v/mx*100)).toFixed(1)}%"></u></i><em>${esc(fmt(v,v%1?1:0))}</em></div>`;
+  $('#find').innerHTML=items.map(([b,p],i)=>`<div><b>${esc(b)}</b><p>${esc(p)}</p>${bars[i]&&bars[i].length?`<div class="meters" aria-hidden="true">${bars[i].map(bar).join('')}</div>`:''}</div>`).join('');
 }
 function renderMethod(){
   const F=D.findings,tm=F.triage_means;
